@@ -17,6 +17,7 @@ portfolio_path = "portfolio.csv"
 data_dir = "data"
 os.makedirs(data_dir, exist_ok=True)
 results_json_path = os.path.join(data_dir, "results.json")
+meta_json_path = os.path.join(data_dir, "meta.json")
 portfolio_json_path = os.path.join(data_dir, "portfolio.json")
 tse_margin_json_path = os.path.join(data_dir, "tse_margin.json")
 tse_history_json_path = os.path.join(data_dir, "tse_margin_history.json")
@@ -97,6 +98,19 @@ def safe_float(val, default=0.0):
     except Exception:
         return default
 
+
+# --- 前回更新日時の確認（同日再実行時の連続日数二重カウント防止用） ---
+is_same_day_rerun = False
+if os.path.exists(meta_json_path):
+    try:
+        with open(meta_json_path, "r", encoding="utf-8") as f:
+            prev_meta = json.load(f)
+            prev_last_update = str(prev_meta.get("lastUpdate", ""))
+            if prev_last_update[:10] == today_str:
+                is_same_day_rerun = True
+                print(f" -> 本日({today_str})の再実行を検出しました（連続日数の重複加算を抑制します）")
+    except Exception:
+        pass
 
 # --- 前日データの読み込み ---
 prev_counts = {
@@ -1010,6 +1024,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
     score = 5
     score_reasons = []
     factor_keys = []
+    is_real_vap_wall = False
 
     if category != "NONE":
         # 検証用共通タグ（減点なし）
@@ -1074,6 +1089,9 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
         jsf_short_days = (m_info['short_balance'] / vol_ma25) if vol_ma25 > 0 else 0
         jsf_ratio = m_info['ratio']
 
+        is_margin_relieving = (diff_buy < 0) or is_multi_day_buy_decrease
+        is_volume_breakout = (not is_near_ex_rights) and (vol_ratio >= 2.0) and is_yang_candle
+
         if category.startswith("BUY"):
             if category in ["BUY2", "BUY2_PRE", "BUY3", "BUY3_PRE"]:
                 if is_weekly_up:
@@ -1090,8 +1108,18 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score_reasons.append(f"🚀 上値真空地帯(頭上出来高{above_vap_ratio:.0f}%): +1")
                 factor_keys.append("上値真空地帯")
             elif has_vap_wall:
-                score_reasons.append(f"🧱 頭上シコリ注意(直上に過去出来高{wall_vap_ratio:.0f}%・減点なし)")
                 factor_keys.append("頭上シコリ注意")
+                if is_volume_breakout:
+                    score_reasons.append(f"🌊 頭上VAP壁を出来高突破中(直上出来高{wall_vap_ratio:.0f}%・減点なし)")
+                elif is_margin_relieving:
+                    score_reasons.append(f"🧱 頭上VAP壁あるが買残減少中(直上出来高{wall_vap_ratio:.0f}%・減点なし)")
+                elif tse_buy_days >= 1.5:
+                    is_real_vap_wall = True
+                    score -= 1
+                    score_reasons.append(f"🧱 信用裏付シコリ壁(頭上出来高{wall_vap_ratio:.0f}%＆東証買残{tse_buy_days:.1f}日分): -1")
+                    factor_keys.append("信用裏付シコリ")
+                else:
+                    score_reasons.append(f"🧱 頭上シコリ注意(直上出来高{wall_vap_ratio:.0f}%・買残軽微のため減点なし)")
 
             if category in ["BUY1", "BUY1_PRE", "BUY3", "BUY3_PRE"]:
                 if (diff_buy < 0 or is_multi_day_buy_decrease) and (is_yang_candle or is_price_up):
@@ -1132,7 +1160,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                     factor_keys.append("通常踏み上げ")
 
             if tse_buy_days >= 3.0:
-                if (not is_near_ex_rights) and vol_ratio >= 2.0 and is_yang_candle:
+                if is_volume_breakout:
                     score_reasons.append(f"🌊 出来高急増によるシコり消化(出来高{vol_ratio:.1f}倍で買残{tse_buy_days:.1f}日分を突破・減点免除)")
                     factor_keys.append("シコり消化")
                 else:
@@ -1224,6 +1252,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 factor_keys.append("週足下降同調")
 
             if has_vap_wall and is_yin_candle:
+                is_real_vap_wall = True
                 score += 1
                 score_reasons.append(f"🧱 頭上シコリ天井(戻り売り壁{wall_vap_ratio:.0f}%): +1")
                 factor_keys.append("頭上シコリ天井")
@@ -1286,7 +1315,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
         "stop_loss_price": clean_val(int(stop_loss_price)),
         "atr_pct": clean_val(atr_pct),
         "atr_sl_buy": clean_val(int(atr_sl_buy)),
-        "vap_warning": bool(has_vap_wall),
+        "vap_warning": bool(is_real_vap_wall),
         "rs_20": clean_val(rs_20),
         "rs_60": clean_val(rs_60),
         "rsi": clean_val(round(rsi_today, 1)),
@@ -1376,10 +1405,16 @@ for ticker, df_stock in bulk_data.items():
 
                     if yes_cat != "NONE":
                         yes_consecutive = yes_sys.get("consecutiveDays", 1)
-                        consecutive = yes_consecutive + 1
-
-                        if yes_cat != sys_res["category"]:
-                            prev_cat_name = yes_sys.get("categoryName", yes_cat).split('：')[0]
+                        if is_same_day_rerun:
+                            consecutive = yes_consecutive
+                            if yes_cat == sys_res["category"]:
+                                prev_cat_name = yes_sys.get("prevCategory")
+                            else:
+                                prev_cat_name = yes_sys.get("categoryName", yes_cat).split('：')[0]
+                        else:
+                            consecutive = yes_consecutive + 1
+                            if yes_cat != sys_res["category"]:
+                                prev_cat_name = yes_sys.get("categoryName", yes_cat).split('：')[0]
 
                 sys_res["consecutiveDays"] = consecutive
                 sys_res["prevCategory"] = prev_cat_name
@@ -2181,6 +2216,7 @@ buy_target_factors = [
     ("週足上昇同調", "週足上昇同調(13週線上向き)"),
     ("市場リーダーRS上位", "市場リーダー株(RS上位)"),
     ("上値真空地帯", "上値真空地帯(頭上出来高<25%)"),
+    ("信用裏付シコリ", "信用裏付シコリ壁(VAP×買残)"),
     ("頭上シコリ注意", "頭上シコリ注意(参考計測)"),
     ("特級踏み上げ", "特級ショートスクイーズ"),
     ("通常踏み上げ", "ショートスクイーズ初動"),
@@ -2248,7 +2284,7 @@ meta_info = {
         "medianChange": round(all_market_median, 2)
     }
 }
-safe_json_dump(meta_info, os.path.join(data_dir, "meta.json"), ensure_ascii=False)
+safe_json_dump(meta_info, meta_json_path, ensure_ascii=False)
 
 print(f"\n--- データ更新およびファイル出力が完了しました ---")
 print(f"👉 出力フォルダ: {data_dir}/ (自動更新時刻：{current_time_str})")
