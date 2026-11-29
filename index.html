@@ -207,8 +207,9 @@
           </div>
           <div id="riskOffBanner" class="hidden px-3 py-2 rounded-xl bg-rose-950/60 border border-rose-500/40 text-rose-200 text-[11px] flex items-center gap-2">
             <span>⚠️</span>
-            <span><strong>地合い逆風 (RISK_OFF)：</strong> 購入枠上限は維持しますが、新規エントリーは<strong>打診サイズ (15〜20万円) スタートを徹底</strong>し、逆行強さのある銘柄を優先してください。</span>
+            <span><strong>地合い逆風 (RISK_OFF)：</strong> 購入枠上限は維持しますが、新規エントリーは<strong>打診サイズ (30〜40万円) スタートを徹底</strong>し、逆行強さのある銘柄を優先してください。</span>
           </div>
+          <div id="hotSectorsBar" class="hidden pt-2 border-t border-slate-800/70 flex items-center gap-2 flex-wrap text-[11px]"></div>
         </section>
         
         <!-- 8大分類＋全シグナル窓タブ -->
@@ -316,7 +317,7 @@
             <div class="flex items-center gap-3 text-slate-500 font-mono text-[10px]">
               <span id="footerFormula">行をクリックすると診断カルテを開きます</span>
               <span>•</span>
-              <span id="footerBase">ポジションサイズ: Wブレーキ(許容リスク1%✕売買枠8%)</span>
+              <span id="footerBase">ポジションサイズ: Wブレーキ(許容リスク1.5%✕売買枠16%)</span>
             </div>
           </div>
         </section>
@@ -525,11 +526,11 @@
           <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-1.5 font-mono text-[11px]">
             <div class="flex justify-between items-center">
               <span class="text-slate-400 font-sans">1トレード許容損失 (1R):</span>
-              <strong id="previewRiskAmount" class="text-rose-400">50,000 円</strong>
+              <strong id="previewRiskAmount" class="text-rose-400">75,000 円</strong>
             </div>
             <div class="flex justify-between items-center">
               <span class="text-slate-400 font-sans">1銘柄あたりの上限目安:</span>
-              <strong id="previewMaxSlotAmount" class="text-emerald-400">400,000 円</strong>
+              <strong id="previewMaxSlotAmount" class="text-emerald-400">800,000 円</strong>
             </div>
           </div>
 
@@ -621,11 +622,10 @@
           <button onclick="closeTradeCloseDialog()" class="text-slate-400 hover:text-white font-bold text-lg select-none cursor-pointer focus:outline-none">✕</button>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-[11px] mb-4">
+        <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-[11px] mb-4">
           <button type="button" id="btnModeFullClose" class="py-1.5 px-2 rounded-lg font-bold bg-emerald-600 text-white cursor-pointer transition">💰 全株決済</button>
           <button type="button" id="btnModeHalfTP" class="py-1.5 px-2 rounded-lg font-bold text-slate-400 hover:text-white cursor-pointer transition">✂️ 半分利確</button>
           <button type="button" id="btnModeAddBuy" class="py-1.5 px-2 rounded-lg font-bold text-slate-400 hover:text-white cursor-pointer transition">🚀 買い増し反映</button>
-          <button type="button" id="btnModeEditInfo" class="py-1.5 px-2 rounded-lg font-bold text-slate-400 hover:text-white cursor-pointer transition">📅 登録修正</button>
         </div>
 
         <form id="tradeCloseForm" class="space-y-4 text-xs" onsubmit="handleTradeCloseSubmit(event)">
@@ -948,11 +948,12 @@
         }
 
         const ts = Date.now();
-        const [resResults, resPrev, resPort, resMeta] = await Promise.all([
+        const [resResults, resPrev, resPort, resMeta, resHotSectors] = await Promise.all([
           safeFetchJson(`./data/results.json?t=${ts}`, []),
           safeFetchJson(`./data/prev_counts.json?t=${ts}`, { short: {}, mid: {} }),
           safeFetchJson(`./data/portfolio.json?t=${ts}`, []),
-          safeFetchJson(`./data/meta.json?t=${ts}`, {})
+          safeFetchJson(`./data/meta.json?t=${ts}`, {}),
+          safeFetchJson(`./data/hot_sectors.json?t=${ts}`, [])
         ]);
 
         state.results = Array.isArray(resResults) ? resResults : [];
@@ -960,6 +961,7 @@
         state.portfolio = Array.isArray(resPort) ? resPort : [];
         state.marketMedian = (resMeta && resMeta.marketMedian) || 0.0;
         state.marketRegime = (resMeta && resMeta.marketRegime) || null;
+        state.hotSectors = Array.isArray(resHotSectors) ? resHotSectors : [];
 
         const timeEl = document.getElementById('lastUpdateTime');
         if (timeEl) {
