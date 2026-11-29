@@ -669,6 +669,16 @@
       "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
     },
     {
+      "key": "信用裏付シコリ",
+      "name": "信用裏付シコリ壁(VAP×買残)",
+      "count": 0,
+      "activeWinRate": 0.0,
+      "inactiveWinRate": 25.6,
+      "contribution": 0.0,
+      "evaluation": "－ 蓄積中",
+      "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
+    },
+    {
       "key": "頭上シコリ注意",
       "name": "頭上シコリ注意(参考計測)",
       "count": 0,
