@@ -826,6 +826,22 @@
           .replace(/'/g, '&#39;');
       }
 
+      function renderSignalStatusBadge(sysData) {
+        const days = Number(sysData?.consecutiveDays || 0);
+        const prevCat = sysData?.prevCategory ? String(sysData.prevCategory) : '';
+        if (prevCat) {
+          const label = prevCat.includes('Pre') ? 'Pre→NEW' : `${prevCat}→NEW`;
+          return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${escapeHtml(label)}</span>`;
+        }
+        if (days === 1) {
+          return `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">NEW</span>`;
+        }
+        if (days >= 2) {
+          return `<span class="text-[10px] font-mono text-slate-400 pl-0.5">${days}日連続</span>`;
+        }
+        return '';
+      }
+
       async function safeFetchJson(url, fallback) {
         try {
           const res = await fetch(url);
@@ -2898,8 +2914,15 @@
             ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-950/80 text-indigo-300 border border-indigo-500/30">貸借</span>`
             : `<span class="px-1.5 py-0.5 rounded text-[9px] text-slate-500 bg-slate-950 border border-slate-800">現/信</span>`;
 
+          const statusSubHtml = renderSignalStatusBadge(sysData);
+
           tr.innerHTML = `
-            <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${sysData.badgeClass}">${escapeHtml(sysData.categoryName.split('：')[0])}</span></td>
+            <td class="p-3">
+              <div class="flex flex-col items-start gap-1">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${sysData.badgeClass}">${escapeHtml(sysData.categoryName.split('：')[0])}</span>
+                ${statusSubHtml}
+              </div>
+            </td>
             <td class="p-3 text-center text-amber-400 font-mono text-[14px] font-extrabold">${sysData.score}</td>
             <td class="p-3 font-mono font-bold text-white">${escapeHtml(item.ticker)}</td>
             <td class="p-3"><div class="font-bold text-slate-100 text-sm">${escapeHtml(item.name)}</div><div class="text-[10px] text-slate-400">${escapeHtml(item.sector)}</div></td>
@@ -2932,11 +2955,16 @@
             ? `<div class="p-2 rounded-lg bg-rose-950/60 border border-rose-500/30 text-rose-200 text-[10px]">⚠️ 地合い逆風 (RISK_OFF)：初回は打診サイズ（30〜40万円）スタート推奨</div>`
             : '';
 
+          const statusSubHtml = renderSignalStatusBadge(sysData);
+
           document.getElementById('dialogTitle').innerHTML = `📋 診断カルテ: <span class="font-mono text-cyan-400">[${escapeHtml(item.ticker)}] ${escapeHtml(item.name)}</span>`;
           document.getElementById('dialogContent').innerHTML = `
             ${riskOffNote}
-            <div class="flex items-center justify-between bg-slate-950 px-3 py-2 rounded-xl border border-slate-800">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${sysData.badgeClass}">${escapeHtml(sysData.categoryName)}</span>
+            <div class="flex items-center justify-between bg-slate-950 px-3 py-2 rounded-xl border border-slate-800 gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${sysData.badgeClass}">${escapeHtml(sysData.categoryName)}</span>
+                ${statusSubHtml}
+              </div>
               <span class="font-mono text-amber-400 font-bold">期待度 ★${sysData.score}</span>
             </div>
             <div class="grid grid-cols-3 gap-2 border-b border-slate-800 pb-3">
