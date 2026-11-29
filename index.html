@@ -54,7 +54,6 @@
             </div>
           </div>
 
-          <!-- 画面切り替えナビゲーション -->
           <nav class="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center gap-1 text-xs" aria-label="画面切り替え">
             <button type="button" id="navViewScreener" data-view="screener" class="nav-view-btn px-3 py-1.5 rounded-lg font-bold transition duration-200 bg-cyan-600/20 text-cyan-300 border border-cyan-500/40 shadow cursor-pointer flex items-center gap-1">
               <span>📈</span><span>スクリーナー</span>
@@ -81,11 +80,8 @@
 
     <main class="max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-5">
 
-      <!-- ================================================================ -->
-      <!-- ビュー1：スクリーナー ＆ 保有ポートフォリオ（デフォルト表示）       -->
-      <!-- ================================================================ -->
+      <!-- ビュー1：スクリーナー ＆ 保有ポートフォリオ -->
       <div id="viewScreener" class="space-y-5">
-        <!-- マイ保有ポートフォリオ専用セクション -->
         <section id="portfolioSection" class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-5 shadow-2xl flex flex-col space-y-3.5">
           
           <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pb-3 border-b border-slate-800">
@@ -112,7 +108,6 @@
             </div>
           </div>
 
-          <!-- 資金稼働率・買付余力・含み損益ステータスバー -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 bg-slate-950/90 p-3 rounded-xl border border-slate-800 font-mono text-xs">
             <div class="flex flex-col justify-between">
               <span class="text-slate-400 text-[10px] font-sans">保有状況（買付元本）</span>
@@ -209,7 +204,6 @@
             <span>⚠️</span>
             <span><strong>地合い逆風 (RISK_OFF)：</strong> 購入枠上限は維持しますが、新規エントリーは<strong>打診サイズ (30〜40万円) スタートを徹底</strong>し、逆行強さのある銘柄を優先してください。</span>
           </div>
-          <div id="hotSectorsBar" class="hidden pt-2 border-t border-slate-800/70 flex items-center gap-2 flex-wrap text-[11px]"></div>
         </section>
         
         <!-- 8大分類＋全シグナル窓タブ -->
@@ -323,9 +317,7 @@
         </section>
       </div>
 
-      <!-- ================================================================ -->
-      <!-- ビュー2：スクリーナー実績検証ダッシュボード（遅延読み込み対応）   -->
-      <!-- ================================================================ -->
+      <!-- ビュー2：スクリーナー実績検証ダッシュボード -->
       <div id="viewTracker" class="hidden space-y-5">
         <section id="trackerSection" class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 shadow-2xl space-y-5">
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
@@ -420,9 +412,7 @@
         </section>
       </div>
 
-      <!-- ================================================================ -->
-      <!-- ビュー3：電子株ノート（月別成績サマリー ＋ カルテ一覧）           -->
-      <!-- ================================================================ -->
+      <!-- ビュー3：電子株ノート -->
       <div id="viewNotes" class="hidden space-y-5">
         <section id="tradeNotesSection" class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-5 shadow-2xl space-y-5">
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
@@ -443,7 +433,6 @@
             </div>
           </div>
 
-          <!-- 月別トレード成績サマリー -->
           <div class="space-y-2">
             <span class="font-bold text-slate-300 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
               <span>📅</span> 月別トレード成績サマリー（決済日基準・R比率分析）
@@ -469,7 +458,6 @@
             </div>
           </div>
 
-          <!-- 個別カルテ一覧 -->
           <div class="space-y-2 pt-3 border-t border-slate-800">
             <span class="font-bold text-slate-300 text-[11px] uppercase tracking-wider flex items-center gap-1.5">
               <span>🗂️</span> 確定トレードカルテ一覧
@@ -496,7 +484,7 @@
         </section>
       </div>
 
-      <!-- 資金設定モーダル（ポートフォリオ連携） -->
+      <!-- 資金設定モーダル -->
       <dialog id="posSettingsDialog" class="bg-slate-900 border border-emerald-500/40 text-slate-100 p-6 rounded-2xl shadow-2xl max-w-md w-full backdrop:bg-slate-950/80 focus:outline-none z-50">
         <div class="flex justify-between items-start border-b border-slate-800 pb-3 mb-4">
           <h3 class="text-sm font-bold text-emerald-400 tracking-tight flex items-center gap-2">
@@ -719,7 +707,7 @@
         </form>
       </dialog>
 
-      <!-- 電子株ノート詳細モーダル（売買当時のチャート永久固定描画） -->
+      <!-- 電子株ノート詳細モーダル -->
       <dialog id="tradeNoteDetailDialog" class="bg-slate-900 border border-emerald-500/40 text-slate-100 p-6 rounded-2xl shadow-2xl max-w-2xl w-full backdrop:bg-slate-950/80 focus:outline-none z-50">
         <div class="flex justify-between items-start border-b border-slate-800 pb-3 mb-4">
           <h3 id="noteDetailTitle" class="text-sm font-bold text-white tracking-tight flex items-center gap-2">
@@ -770,7 +758,6 @@
         results: [],
         prevCounts: { short: {}, mid: {} },
         portfolio: [],
-        hotSectors: [],
         marketMedian: 0.0,
         marketRegime: null,
         trackerSummary: null,
@@ -801,6 +788,72 @@
       };
 
       const posConfig = { ...DEFAULT_POS_CONFIG };
+
+      // 期待度加減点に連動する評価軸のみ表示（検証専用タグは除外）
+      const FACTOR_BADGE_MAP = {
+        "週足上昇同調": { icon: "📅", label: "週足上昇", tone: "plus" },
+        "市場リーダーRS上位": { icon: "👑", label: "市場リーダー", tone: "plus" },
+        "上値真空地帯": { icon: "🚀", label: "上値真空", tone: "plus" },
+        "アク抜け完了": { icon: "🛡️", label: "アク抜け", tone: "plus" },
+        "機関アキュムレーション": { icon: "💎", label: "買残引締", tone: "plus" },
+        "特級踏み上げ": { icon: "🔥", label: "特級踏上", tone: "plus" },
+        "通常踏み上げ": { icon: "🔥", label: "踏上期待", tone: "plus" },
+        "Pre本発射": { icon: "🚀", label: "Pre本発射", tone: "plus" },
+        "RSIダイバージェンス": { icon: "🛡️", label: "RSI強気乖離", tone: "plus" },
+        "RSIダブルボトム": { icon: "🛡️", label: "RSI二番底", tone: "plus" },
+        "RSIゾーン反発": { icon: "🔄", label: "RSI反発", tone: "plus" },
+        "陽線出来高急増": { icon: "📊", label: "陽線出来高増", tone: "plus" },
+        "長期線加速": { icon: "📈", label: "長期線加速", tone: "plus" },
+        "支持線極近": { icon: "📏", label: "支持線極近", tone: "plus" },
+        "大陽線反発": { icon: "📈", label: "大陽線", tone: "plus" },
+        "地合い強気": { icon: "🛡️", label: "逆行高", tone: "plus" },
+        "週足下降同調": { icon: "📅", label: "週足下降", tone: "plus" },
+        "頭上シコリ天井": { icon: "🧱", label: "頭上シコリ天井", tone: "plus" },
+        "大陰線・上髭天井": { icon: "🕯️", label: "大陰線/上髭", tone: "plus" },
+        "市場劣後RS下位": { icon: "📉", label: "市場劣後", tone: "plus" },
+        "RSI天井反落": { icon: "🔥", label: "RSI天井反落", tone: "plus" },
+        "買長投げ連鎖": { icon: "📉", label: "買長投げ連鎖", tone: "plus" },
+        "抵抗線極近": { icon: "📏", label: "抵抗線極近", tone: "plus" },
+        "地合い逆行安": { icon: "🌩️", label: "逆行安", tone: "plus" },
+        "シコり消化": { icon: "🌊", label: "シコり消化", tone: "neutral" },
+        "陰線出来高急増": { icon: "📊", label: "陰線出来高増", tone: "dir_dep" },
+        "決算直前": { icon: "⚠️", label: "決算直前", tone: "minus" },
+        "権利落ち直前": { icon: "💸", label: "権利落直前", tone: "minus" },
+        "信用裏付シコリ": { icon: "🧱", label: "信用シコリ壁", tone: "minus" },
+        "ナンピン地獄": { icon: "⚠️", label: "買残急増", tone: "minus" },
+        "シコり玉過多": { icon: "⚠️", label: "シコり過多", tone: "minus" },
+        "RSI過熱警戒": { icon: "⚠️", label: "RSI過熱", tone: "minus" },
+        "流動性極低": { icon: "⚠️", label: "流動性極低", tone: "minus" },
+        "出来高枯渇": { icon: "⚠️", label: "出来高枯渇", tone: "minus" },
+        "上髭超過": { icon: "🕯️", label: "上髭超過", tone: "minus" },
+        "飛びすぎ警戒": { icon: "🚀", label: "飛びすぎ警戒", tone: "minus" },
+        "空売り買戻圧力": { icon: "⚠️", label: "踏上警戒", tone: "minus" }
+      };
+
+      function renderFactorBadges(factorKeys, category) {
+        if (!Array.isArray(factorKeys) || factorKeys.length === 0) return '';
+        const isSell = String(category || '').startsWith('SELL');
+        const uniqueKeys = [...new Set(factorKeys)];
+        const badges = [];
+
+        uniqueKeys.forEach(k => {
+          const def = FACTOR_BADGE_MAP[k];
+          if (!def) return;
+          let tone = def.tone;
+          if (tone === 'dir_dep') tone = isSell ? 'plus' : 'minus';
+
+          const cls = tone === 'plus'
+            ? 'bg-emerald-950/70 text-emerald-300 border-emerald-500/30'
+            : tone === 'minus'
+              ? 'bg-rose-950/70 text-rose-300 border-rose-500/30'
+              : 'bg-sky-950/70 text-sky-300 border-sky-500/30';
+
+          badges.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-bold ${cls}" title="${escapeHtml(k)}"><span>${def.icon}</span><span>${escapeHtml(def.label)}</span></span>`);
+        });
+
+        if (badges.length === 0) return '';
+        return `<div class="flex flex-wrap gap-1.5">${badges.join('')}</div>`;
+      }
 
       function normalizeTickerCode(raw) {
         return String(raw || '').trim().toUpperCase().split('.')[0].replace(/[^0-9A-Z]/g, '');
@@ -853,9 +906,6 @@
         }
       }
 
-      // ================================================================
-      // 画面切り替え ＆ 遅延読み込み（Lazy Load）制御
-      // ================================================================
       function getViewFromHash() {
         const h = window.location.hash.replace('#', '').toLowerCase();
         if (h === 'tracker' || h === 'notes' || h === 'screener') return h;
@@ -964,12 +1014,11 @@
         }
 
         const ts = Date.now();
-        const [resResults, resPrev, resPort, resMeta, resHotSectors] = await Promise.all([
+        const [resResults, resPrev, resPort, resMeta] = await Promise.all([
           safeFetchJson(`./data/results.json?t=${ts}`, []),
           safeFetchJson(`./data/prev_counts.json?t=${ts}`, { short: {}, mid: {} }),
           safeFetchJson(`./data/portfolio.json?t=${ts}`, []),
-          safeFetchJson(`./data/meta.json?t=${ts}`, {}),
-          safeFetchJson(`./data/hot_sectors.json?t=${ts}`, [])
+          safeFetchJson(`./data/meta.json?t=${ts}`, {})
         ]);
 
         state.results = Array.isArray(resResults) ? resResults : [];
@@ -977,7 +1026,6 @@
         state.portfolio = Array.isArray(resPort) ? resPort : [];
         state.marketMedian = (resMeta && resMeta.marketMedian) || 0.0;
         state.marketRegime = (resMeta && resMeta.marketRegime) || null;
-        state.hotSectors = Array.isArray(resHotSectors) ? resHotSectors : [];
 
         const timeEl = document.getElementById('lastUpdateTime');
         if (timeEl) {
@@ -1161,7 +1209,6 @@
         const advEl = document.getElementById('statAdvanceCount');
         const decEl = document.getElementById('statDeclineCount');
         const medEl = document.getElementById('statMedianChange');
-        const hotBar = document.getElementById('hotSectorsBar');
         const riskOffBanner = document.getElementById('riskOffBanner');
         if (!badge) return;
 
@@ -1184,20 +1231,6 @@
           }
         } else {
           badge.textContent = "解析中...";
-        }
-
-        if (hotBar) {
-          const hots = state.hotSectors || [];
-          if (hots.length > 0) {
-            hotBar.classList.remove('hidden');
-            hotBar.innerHTML = `<span class="text-slate-400 font-bold uppercase tracking-wider text-[10px]">🔥 追い風HOT業種:</span>` +
-              hots.map(s => {
-                const sign = s.changeRate >= 0 ? '+' : '';
-                return `<span class="px-2 py-0.5 rounded-lg bg-orange-950/60 text-orange-300 border border-orange-500/30 font-mono text-[10px]">${escapeHtml(s.sector)} (${sign}${s.changeRate}%)</span>`;
-              }).join('');
-          } else {
-            hotBar.classList.add('hidden');
-          }
         }
       }
 
@@ -1430,7 +1463,6 @@
           tbody.appendChild(tr);
         });
 
-        // 通算合計行
         const totalSt = calcStats(notes);
         const isTotPlus = totalSt.totalPL >= 0;
         const totPlSign = isTotPlus ? '+' : '';
@@ -1562,7 +1594,6 @@
           });
         }
 
-        // 資金設定と連動した稼働率・買付余力・損益の更新
         const totalAssets = posConfig.totalAssets > 0 ? posConfig.totalAssets : 5000000;
         const utilizationRate = (totalInvest / totalAssets) * 100;
         const remainingPower = totalAssets - totalInvest;
@@ -2755,9 +2786,7 @@
                   .catch(err => alert(`エラー: ${err.message}`));
               });
             return;
-          } catch (e) {
-            // ClipboardItem(Promise)非対応ブラウザは下へフォールバック
-          }
+          } catch (e) {}
         }
 
         resultPromise
@@ -2956,6 +2985,7 @@
             : '';
 
           const statusSubHtml = renderSignalStatusBadge(sysData);
+          const factorBadgesHtml = renderFactorBadges(sysData.factor_keys, sysData.category);
 
           document.getElementById('dialogTitle').innerHTML = `📋 診断カルテ: <span class="font-mono text-cyan-400">[${escapeHtml(item.ticker)}] ${escapeHtml(item.name)}</span>`;
           document.getElementById('dialogContent').innerHTML = `
@@ -2967,6 +2997,7 @@
               </div>
               <span class="font-mono text-amber-400 font-bold">期待度 ★${sysData.score}</span>
             </div>
+            ${factorBadgesHtml}
             <div class="grid grid-cols-3 gap-2 border-b border-slate-800 pb-3">
               <div><span class="text-slate-400 text-[10px] block">本日終値</span><strong class="text-white text-sm font-mono">${item.price.toLocaleString()} 円</strong></div>
               <div><span class="text-slate-400 text-[10px] block">指値上限目安</span><strong class="text-amber-300 text-sm font-mono">${maxBuy.toLocaleString()} 円</strong></div>
