@@ -656,7 +656,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
             "ma_short": 0.0, "ma_long": 0.0, "score": 1,
             "stars": "★☆☆☆☆", "stop_loss_price": 0, "atr_pct": 0.0, "atr_sl_buy": 0,
             "vap_warning": False, "rs_20": 50.0, "rs_60": 50.0,
-            "rsi": 50.0, "rsi_buy_reversal": False, "rsi_double_bottom": False, "rsi_divergence": False, "rsi_sell_warning": False,
+            "rsi": 50.0,
             "score_reasons": [], "factor_keys": []
         }
 
@@ -682,7 +682,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
             "ma_short": 0.0, "ma_long": 0.0, "score": 1,
             "stars": "★☆☆☆☆", "stop_loss_price": 0, "atr_pct": 0.0, "atr_sl_buy": 0,
             "vap_warning": False, "rs_20": 50.0, "rs_60": 50.0,
-            "rsi": 50.0, "rsi_buy_reversal": False, "rsi_double_bottom": False, "rsi_divergence": False, "rsi_sell_warning": False,
+            "rsi": 50.0,
             "score_reasons": [], "factor_keys": []
         }
 
@@ -774,8 +774,10 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
         overbought_threshold = 15.0 if long_window <= 25 else 20.0
 
     recent_volumes = df_temp['Volume'].iloc[-26:-1]
-    vol_ma25 = recent_volumes.mean() if len(recent_volumes) > 0 else 0
-    vol_ratio = today['Volume'] / vol_ma25 if vol_ma25 > 0 else 1.0
+    vol_ma25 = float(recent_volumes.mean()) if len(recent_volumes) > 0 else 0.0
+    vol_ratio = float(today['Volume']) / vol_ma25 if vol_ma25 > 0 else 1.0
+    vol_median25 = float(recent_volumes.median()) if len(recent_volumes) > 0 else 0.0
+    vol_median_ratio = float(today['Volume']) / vol_median25 if vol_median25 > 0 else 1.0
 
     ma_change_series = df_temp['long_ma'].pct_change().fillna(0.0)
     ma_change_today = ma_change_series.iloc[-1]
@@ -1091,6 +1093,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
 
         is_margin_relieving = (diff_buy < 0) or is_multi_day_buy_decrease
         is_volume_breakout = (not is_near_ex_rights) and (vol_ratio >= 2.0) and is_yang_candle
+        is_low_vol_relative = (vol_median25 > 0) and (vol_median_ratio <= 0.5) and (not category.endswith("_PRE"))
 
         if category.startswith("BUY"):
             if category in ["BUY2", "BUY2_PRE", "BUY3", "BUY3_PRE"]:
@@ -1182,6 +1185,10 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                     score += 1
                     score_reasons.append("🛡️ 強気ダイバージェンス: +1")
                     factor_keys.append("RSIダイバージェンス")
+                elif is_rsi_double_bottom:
+                    score += 1
+                    score_reasons.append("🛡️ RSIダブルボトム: +1")
+                    factor_keys.append("RSIダブルボトム")
                 elif is_rsi_buy_reversal:
                     score += 1
                     score_reasons.append("🔄 RSIゾーン反発: +1")
@@ -1191,6 +1198,11 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score -= 1
                 score_reasons.append(f"⚠️ 流動性極低(平均売買代金{val_ma25/10000:,.0f}万円): -1")
                 factor_keys.append("流動性極低")
+
+            if is_low_vol_relative:
+                score -= 1
+                score_reasons.append(f"⚠️ 出来高枯渇(25日中央値比{vol_median_ratio:.2f}倍): -1")
+                factor_keys.append("出来高枯渇")
 
             if vol_ratio >= 1.5:
                 if is_yang_candle:
@@ -1295,6 +1307,10 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score -= 1
                 score_reasons.append(f"⚠️ 流動性極低(平均売買代金{val_ma25/10000:,.0f}万円): -1")
                 factor_keys.append("流動性極低")
+            if is_low_vol_relative:
+                score -= 1
+                score_reasons.append(f"⚠️ 出来高枯渇(25日中央値比{vol_median_ratio:.2f}倍): -1")
+                factor_keys.append("出来高枯渇")
             if category in ["SELL7", "SELL7_PRE"] and abs(diff_rate) <= 1.0 and is_yin_candle:
                 score += 1
                 score_reasons.append("📏 抵抗線極近の絶好戻り売り: +1")
@@ -1319,10 +1335,6 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
         "rs_20": clean_val(rs_20),
         "rs_60": clean_val(rs_60),
         "rsi": clean_val(round(rsi_today, 1)),
-        "rsi_sell_warning": bool(is_rsi_sell_warning),
-        "rsi_buy_reversal": bool(is_rsi_buy_reversal),
-        "rsi_double_bottom": bool(is_rsi_double_bottom),
-        "rsi_divergence": bool(is_rsi_divergence),
         "score_reasons": score_reasons,
         "factor_keys": factor_keys
     }
@@ -1352,7 +1364,6 @@ for ticker, df_stock in bulk_data.items():
         change_rate = (change / price_yesterday) * 100 if price_yesterday > 0 else 0.0
 
         volume_today = float(today['Volume'])
-        is_low_volume = (price_today * volume_today) < 20_000_000
         yesterday_low = float(yesterday['Low'])
         yesterday_high = float(yesterday['High'])
 
@@ -1431,8 +1442,6 @@ for ticker, df_stock in bulk_data.items():
             "change": clean_val(round(change, 2)),
             "changeRate": clean_val(round(change_rate, 2)),
             "volume": clean_val(volume_today),
-            "isLowVolume": bool(is_low_volume),
-            "isStrongRelative": False,
             "isMarginTradable": bool(is_shortable),
             "yesterdayLow": clean_val(yesterday_low),
             "yesterdayHigh": clean_val(yesterday_high),
@@ -1446,99 +1455,12 @@ for ticker, df_stock in bulk_data.items():
 
 print(f" -> 判定完了: 買い銘柄検知 {buy_count_debug} 件 / 売り銘柄検知 {sell_count_debug} 件 (総検出: {len(results_list)} 件)")
 
-
-def calculate_hot_sectors(bulk_data, results_list, ticker_to_sector):
-    sector_data = {}
-    for ticker, df in bulk_data.items():
-        if df.empty or len(df) < 25:
-            continue
-        sector = ticker_to_sector.get(ticker)
-        if not sector or sector == "不明":
-            continue
-        today = df.iloc[-1]
-        yesterday = df.iloc[-2]
-        price_today = float(today['Close'])
-        price_yesterday = float(yesterday['Close'])
-        if price_yesterday <= 0:
-            continue
-        change_rate = ((price_today - price_yesterday) / price_yesterday) * 100
-        trading_value = price_today * float(today['Volume'])
-        ma5_today = df['Close'].tail(5).mean()
-        ma5_5days_ago = df['Close'].iloc[-10:-5].mean() if len(df) >= 10 else ma5_today
-        is_ma5_up = ma5_today > ma5_5days_ago
-
-        if sector not in sector_data:
-            sector_data[sector] = {
-                "total_value": 0.0, "weighted_change_sum": 0.0,
-                "signal_value": 0.0, "ma5_up_count": 0, "total_stocks": 0
-            }
-        sector_data[sector]["total_value"] += trading_value
-        sector_data[sector]["weighted_change_sum"] += change_rate * trading_value
-        sector_data[sector]["total_stocks"] += 1
-        if is_ma5_up:
-            sector_data[sector]["ma5_up_count"] += 1
-
-    if not sector_data:
-        return [], {}
-
-    for item in results_list:
-        sector = item["sector"]
-        if sector in sector_data:
-            today_price = item["price"] or 0.0
-            today_vol = item["volume"] or 0.0
-            sector_data[sector]["signal_value"] += (today_price * today_vol)
-
-    scored_sectors = []
-    for sector, s_info in sector_data.items():
-        if s_info["total_value"] <= 0 or s_info["total_stocks"] < 3:
-            continue
-        weighted_change = s_info["weighted_change_sum"] / s_info["total_value"]
-        signal_density = (s_info["signal_value"] / s_info["total_value"]) * 100
-        ma5_up_ratio = (s_info["ma5_up_count"] / s_info["total_stocks"]) * 100
-        score_perf = min(40.0, max(0.0, (weighted_change + 1.0) * 10.0))
-        score_density = min(40.0, max(0.0, signal_density * 2.0))
-        score_momentum = min(20.0, max(0.0, ma5_up_ratio * 0.285))
-        total_score = round(score_perf + score_density + score_momentum, 1)
-
-        scored_sectors.append({
-            "sector": sector, "score": total_score,
-            "changeRate": round(weighted_change, 2),
-            "signalDensity": round(signal_density, 1)
-        })
-
-    scored_sectors.sort(key=lambda x: x["score"], reverse=True)
-    hot_sectors = [s for s in scored_sectors if s["score"] >= 55.0][:5]
-    return hot_sectors, sector_data
-
-
-hot_sectors, all_sector_stats = calculate_hot_sectors(bulk_data, results_list, ticker_to_sector)
-hot_sector_names = [s["sector"] for s in hot_sectors]
-
-for item in results_list:
-    sector = item["sector"]
-    is_hot = sector in hot_sector_names
-    item["isHotSector"] = is_hot
-    if is_hot and (item.get("changeRate", 0) > 0):
-        for sys_key in ["short", "mid"]:
-            sys_data = item[sys_key]
-            if sys_data["category"].startswith("BUY"):
-                new_score = min(10, sys_data["score"] + 1)
-                sys_data["score"] = new_score
-                sys_data["stars"] = make_stars(new_score)
-                if "score_reasons" not in sys_data or sys_data["score_reasons"] is None:
-                    sys_data["score_reasons"] = []
-                sys_data["score_reasons"].append(f"🔥 追い風業種 ({sector}・プラス引け): +1")
-                if "factor_keys" not in sys_data or sys_data["factor_keys"] is None:
-                    sys_data["factor_keys"] = []
-                sys_data["factor_keys"].append("追い風業種")
-
 for item in results_list:
     is_strong_relative = False
     if all_market_median <= -0.5:
         is_strong_relative = item["changeRate"] >= (all_market_median + 1.5)
 
     if is_strong_relative:
-        item["isStrongRelative"] = True
         for sys_key in ["short", "mid"]:
             sys_data = item[sys_key]
             if sys_data["category"].startswith("BUY"):
@@ -2177,7 +2099,6 @@ def build_tracker_block(valid_pool, target_factors_list):
             })
 
     return {
-        "totalTracked": len(valid_pool),
         "regimes": {
             "ALL": {
                 "label": "🌐 全地合い通算",
@@ -2225,10 +2146,11 @@ buy_target_factors = [
     ("陽線出来高急増", "陽線で出来高急増(1.5倍)"),
     ("支持線極近", "支持線極近(1.0%実体反発)"),
     ("RSIゾーン反発", "RSIゾーン反発"),
+    ("RSIダブルボトム", "RSIダブルボトム"),
     ("RSIダイバージェンス", "強気ダイバージェンス"),
     ("Pre本発射", "Preからの本発射"),
-    ("追い風業種", "追い風HOT業種"),
     ("地合い強気", "地合い強気(逆行高)"),
+    ("出来高枯渇", "出来高枯渇(中央値0.5倍以下)"),
     ("権利落ち直前", "権利落ち直前(要回避)"),
     ("ATR低(<1.5%)", "ボラ帯: ATR低(<1.5%)"),
     ("ATR中(1.5-4.0%)", "ボラ帯: ATR中(1.5-4.0%)"),
@@ -2247,6 +2169,7 @@ sell_target_factors = [
     ("RSI天井反落", "RSI天井圏反落"),
     ("買長投げ連鎖", "買長＆シコり投げ連鎖"),
     ("陰線出来高急増", "陰線で出来高急増(1.5倍)"),
+    ("出来高枯渇", "出来高枯渇(中央値0.5倍以下)"),
     ("抵抗線極近", "抵抗線極近の戻り売り"),
     ("Pre本発射", "Preからの本発射"),
     ("地合い逆行安", "地合い逆行安"),
@@ -2264,7 +2187,6 @@ print(f" -> スクリーナー実績追跡完了: 買い {len(valid_buy_trades)}
 print("最新データを data/ フォルダに出力中...")
 
 safe_json_dump(results_list, results_json_path, ensure_ascii=False)
-safe_json_dump(hot_sectors, os.path.join(data_dir, "hot_sectors.json"), ensure_ascii=False)
 safe_json_dump(prev_counts, os.path.join(data_dir, "prev_counts.json"), ensure_ascii=False)
 safe_json_dump(portfolio_records, portfolio_json_path, ensure_ascii=False)
 
@@ -2278,8 +2200,6 @@ meta_info = {
         "advice": regime_advice,
         "advanceCount": advance_count,
         "declineCount": decline_count,
-        "unchangedCount": unchanged_count,
-        "totalCount": total_valid_stocks,
         "advanceRatio": round(advance_ratio, 1),
         "medianChange": round(all_market_median, 2)
     }
