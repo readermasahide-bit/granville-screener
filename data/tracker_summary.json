@@ -1,5 +1,5 @@
 {
-  "totalTracked": 2668,
+  "totalTracked": 2669,
   "regimes": {
     "ALL": {
       "label": "🌐 全地合い通算",
@@ -57,12 +57,12 @@
         {
           "score": 5,
           "label": "★5以下",
-          "count": 536,
-          "winRate": 24.1,
-          "avgGain": 3.9,
+          "count": 537,
+          "winRate": 24.2,
+          "avgGain": 4.1,
           "avgLoss": -4.2,
-          "profitFactor": 0.93,
-          "expectedValue": -2.3
+          "profitFactor": 0.98,
+          "expectedValue": -2.2
         }
       ],
       "T10": [
@@ -438,12 +438,12 @@
         {
           "score": 5,
           "label": "★5以下",
-          "count": 93,
-          "winRate": 50.5,
-          "avgGain": 3.2,
+          "count": 94,
+          "winRate": 51.1,
+          "avgGain": 3.8,
           "avgLoss": -2.7,
-          "profitFactor": 1.19,
-          "expectedValue": 0.3
+          "profitFactor": 1.41,
+          "expectedValue": 0.6
         }
       ],
       "T10": [
@@ -683,110 +683,110 @@
       "name": "特級ショートスクイーズ",
       "count": 18,
       "activeWinRate": 33.3,
-      "inactiveWinRate": 25.4,
-      "contribution": 7.9,
+      "inactiveWinRate": 25.5,
+      "contribution": 7.8,
       "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +7.9% で良好です。現状維持を推奨します。"
+      "actionAdvice": "勝率寄与 +7.8% で良好です。現状維持を推奨します。"
     },
     {
       "key": "通常踏み上げ",
       "name": "ショートスクイーズ初動",
       "count": 11,
       "activeWinRate": 45.5,
-      "inactiveWinRate": 25.3,
-      "contribution": 20.2,
+      "inactiveWinRate": 25.4,
+      "contribution": 20.1,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +20.2% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +20.1% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "アク抜け完了",
       "name": "アク抜け完了(買残減少)",
       "count": 114,
       "activeWinRate": 30.7,
-      "inactiveWinRate": 24.8,
-      "contribution": 5.9,
+      "inactiveWinRate": 24.9,
+      "contribution": 5.8,
       "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +5.9% で良好です。現状維持を推奨します。"
+      "actionAdvice": "勝率寄与 +5.8% で良好です。現状維持を推奨します。"
     },
     {
       "key": "機関アキュムレーション",
       "name": "機関アキュムレーション",
       "count": 20,
       "activeWinRate": 25.0,
-      "inactiveWinRate": 25.6,
-      "contribution": -0.6,
+      "inactiveWinRate": 25.7,
+      "contribution": -0.7,
       "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 -0.6% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "actionAdvice": "勝率寄与 -0.7% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
       "key": "陽線出来高急増",
       "name": "陽線で出来高急増(1.5倍)",
       "count": 75,
       "activeWinRate": 38.7,
-      "inactiveWinRate": 24.3,
-      "contribution": 14.4,
+      "inactiveWinRate": 24.4,
+      "contribution": 14.3,
       "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +14.4% で良好です。現状維持を推奨します。"
+      "actionAdvice": "勝率寄与 +14.3% で良好です。現状維持を推奨します。"
     },
     {
       "key": "支持線極近",
       "name": "支持線極近(1.0%実体反発)",
       "count": 8,
       "activeWinRate": 25.0,
-      "inactiveWinRate": 25.6,
-      "contribution": -0.6,
+      "inactiveWinRate": 25.7,
+      "contribution": -0.7,
       "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 -0.6% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "actionAdvice": "勝率寄与 -0.7% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
       "key": "RSIゾーン反発",
       "name": "RSIゾーン反発",
       "count": 192,
       "activeWinRate": 30.2,
-      "inactiveWinRate": 24.2,
-      "contribution": 6.0,
+      "inactiveWinRate": 24.3,
+      "contribution": 5.9,
       "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +6.0% で良好です。現状維持を推奨します。"
+      "actionAdvice": "勝率寄与 +5.9% で良好です。現状維持を推奨します。"
     },
     {
       "key": "RSIダイバージェンス",
       "name": "強気ダイバージェンス",
       "count": 36,
       "activeWinRate": 19.4,
-      "inactiveWinRate": 25.8,
-      "contribution": -6.4,
+      "inactiveWinRate": 25.9,
+      "contribution": -6.5,
       "evaluation": "✕ 悪化要因",
-      "actionAdvice": "勝率寄与 -6.4% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "勝率寄与 -6.5% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "Pre本発射",
       "name": "Preからの本発射",
       "count": 17,
       "activeWinRate": 47.1,
-      "inactiveWinRate": 25.1,
-      "contribution": 22.0,
+      "inactiveWinRate": 25.2,
+      "contribution": 21.9,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +22.0% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +21.9% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "追い風業種",
       "name": "追い風HOT業種",
       "count": 211,
       "activeWinRate": 28.4,
-      "inactiveWinRate": 24.6,
-      "contribution": 3.8,
+      "inactiveWinRate": 24.7,
+      "contribution": 3.7,
       "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 +3.8% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "actionAdvice": "勝率寄与 +3.7% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
       "key": "地合い強気",
       "name": "地合い強気(逆行高)",
       "count": 204,
       "activeWinRate": 17.6,
-      "inactiveWinRate": 28.1,
-      "contribution": -10.5,
+      "inactiveWinRate": 28.2,
+      "contribution": -10.6,
       "evaluation": "✕ 悪化要因",
-      "actionAdvice": "勝率寄与 -10.5% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "勝率寄与 -10.6% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "権利落ち直前",
