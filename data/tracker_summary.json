@@ -1,5 +1,4 @@
 {
-  "totalTracked": 2669,
   "regimes": {
     "ALL": {
       "label": "🌐 全地合い通算",
@@ -759,6 +758,16 @@
       "actionAdvice": "勝率寄与 +5.9% で良好です。現状維持を推奨します。"
     },
     {
+      "key": "RSIダブルボトム",
+      "name": "RSIダブルボトム",
+      "count": 0,
+      "activeWinRate": 0.0,
+      "inactiveWinRate": 25.6,
+      "contribution": 0.0,
+      "evaluation": "－ 蓄積中",
+      "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
+    },
+    {
       "key": "RSIダイバージェンス",
       "name": "強気ダイバージェンス",
       "count": 36,
@@ -779,16 +788,6 @@
       "actionAdvice": "勝率寄与 +21.9% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
-      "key": "追い風業種",
-      "name": "追い風HOT業種",
-      "count": 211,
-      "activeWinRate": 28.4,
-      "inactiveWinRate": 24.7,
-      "contribution": 3.7,
-      "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 +3.7% で中立です。条件の厳格化や参考指標化を検討してください。"
-    },
-    {
       "key": "地合い強気",
       "name": "地合い強気(逆行高)",
       "count": 204,
@@ -797,6 +796,16 @@
       "contribution": -10.6,
       "evaluation": "✕ 悪化要因",
       "actionAdvice": "勝率寄与 -10.6% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+    },
+    {
+      "key": "出来高枯渇",
+      "name": "出来高枯渇(中央値0.5倍以下)",
+      "count": 0,
+      "activeWinRate": 0.0,
+      "inactiveWinRate": 25.6,
+      "contribution": 0.0,
+      "evaluation": "－ 蓄積中",
+      "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
     },
     {
       "key": "権利落ち直前",
@@ -880,7 +889,6 @@
     }
   ],
   "sell": {
-    "totalTracked": 472,
     "regimes": {
       "ALL": {
         "label": "🌐 全地合い通算",
@@ -1582,6 +1590,16 @@
       {
         "key": "陰線出来高急増",
         "name": "陰線で出来高急増(1.5倍)",
+        "count": 0,
+        "activeWinRate": 0.0,
+        "inactiveWinRate": 50.0,
+        "contribution": 0.0,
+        "evaluation": "－ 蓄積中",
+        "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
+      },
+      {
+        "key": "出来高枯渇",
+        "name": "出来高枯渇(中央値0.5倍以下)",
         "count": 0,
         "activeWinRate": 0.0,
         "inactiveWinRate": 50.0,
