@@ -6,62 +6,62 @@
         {
           "score": 10,
           "label": "★10",
-          "count": 24,
-          "winRate": 62.5,
+          "count": 25,
+          "winRate": 60.0,
           "avgGain": 4.9,
-          "avgLoss": -2.0,
-          "profitFactor": 2.45,
-          "expectedValue": 2.3
+          "avgLoss": -2.5,
+          "profitFactor": 1.96,
+          "expectedValue": 1.9
         },
         {
           "score": 9,
           "label": "★9",
-          "count": 50,
-          "winRate": 52.0,
-          "avgGain": 6.7,
-          "avgLoss": -4.7,
-          "profitFactor": 1.43,
-          "expectedValue": 1.2
+          "count": 54,
+          "winRate": 53.7,
+          "avgGain": 6.5,
+          "avgLoss": -4.8,
+          "profitFactor": 1.35,
+          "expectedValue": 1.3
         },
         {
           "score": 8,
           "label": "★8",
-          "count": 95,
-          "winRate": 49.5,
-          "avgGain": 7.4,
-          "avgLoss": -4.5,
-          "profitFactor": 1.64,
-          "expectedValue": 1.4
+          "count": 125,
+          "winRate": 59.2,
+          "avgGain": 11.4,
+          "avgLoss": -4.3,
+          "profitFactor": 2.65,
+          "expectedValue": 5.0
         },
         {
           "score": 7,
           "label": "★7",
-          "count": 220,
-          "winRate": 54.1,
-          "avgGain": 6.2,
-          "avgLoss": -4.0,
-          "profitFactor": 1.55,
-          "expectedValue": 1.5
+          "count": 319,
+          "winRate": 63.3,
+          "avgGain": 9.6,
+          "avgLoss": -3.9,
+          "profitFactor": 2.46,
+          "expectedValue": 4.7
         },
         {
           "score": 6,
           "label": "★6",
-          "count": 406,
-          "winRate": 50.7,
-          "avgGain": 7.8,
-          "avgLoss": -4.7,
-          "profitFactor": 1.66,
-          "expectedValue": 1.6
+          "count": 578,
+          "winRate": 63.1,
+          "avgGain": 9.1,
+          "avgLoss": -4.5,
+          "profitFactor": 2.02,
+          "expectedValue": 4.1
         },
         {
           "score": 5,
           "label": "★5以下",
-          "count": 1171,
-          "winRate": 51.6,
-          "avgGain": 5.6,
-          "avgLoss": -3.7,
-          "profitFactor": 1.51,
-          "expectedValue": 1.1
+          "count": 1564,
+          "winRate": 60.0,
+          "avgGain": 6.8,
+          "avgLoss": -3.5,
+          "profitFactor": 1.94,
+          "expectedValue": 2.7
         }
       ],
       "T10": [
@@ -78,52 +78,52 @@
         {
           "score": 9,
           "label": "★9",
-          "count": 5,
-          "winRate": 60.0,
-          "avgGain": 3.9,
-          "avgLoss": -8.5,
-          "profitFactor": 0.46,
-          "expectedValue": -1.1
+          "count": 8,
+          "winRate": 62.5,
+          "avgGain": 5.3,
+          "avgLoss": -8.6,
+          "profitFactor": 0.62,
+          "expectedValue": 0.1
         },
         {
           "score": 8,
           "label": "★8",
-          "count": 11,
-          "winRate": 63.6,
-          "avgGain": 11.0,
-          "avgLoss": -10.1,
-          "profitFactor": 1.09,
-          "expectedValue": 3.3
+          "count": 29,
+          "winRate": 82.8,
+          "avgGain": 13.1,
+          "avgLoss": -8.7,
+          "profitFactor": 1.51,
+          "expectedValue": 9.3
         },
         {
           "score": 7,
           "label": "★7",
-          "count": 38,
-          "winRate": 34.2,
-          "avgGain": 2.9,
-          "avgLoss": -4.3,
-          "profitFactor": 0.67,
-          "expectedValue": -1.9
+          "count": 64,
+          "winRate": 54.7,
+          "avgGain": 8.5,
+          "avgLoss": -5.2,
+          "profitFactor": 1.63,
+          "expectedValue": 2.3
         },
         {
           "score": 6,
           "label": "★6",
-          "count": 63,
-          "winRate": 31.7,
-          "avgGain": 18.4,
-          "avgLoss": -5.7,
-          "profitFactor": 3.23,
-          "expectedValue": 1.9
+          "count": 131,
+          "winRate": 58.8,
+          "avgGain": 12.1,
+          "avgLoss": -5.3,
+          "profitFactor": 2.28,
+          "expectedValue": 4.9
         },
         {
           "score": 5,
           "label": "★5以下",
-          "count": 276,
-          "winRate": 40.6,
-          "avgGain": 4.3,
-          "avgLoss": -3.6,
-          "profitFactor": 1.19,
-          "expectedValue": -0.4
+          "count": 442,
+          "winRate": 54.3,
+          "avgGain": 6.3,
+          "avgLoss": -3.8,
+          "profitFactor": 1.66,
+          "expectedValue": 1.7
         }
       ]
     },
@@ -133,62 +133,62 @@
         {
           "score": 10,
           "label": "★10",
-          "count": 6,
-          "winRate": 100.0,
+          "count": 7,
+          "winRate": 85.7,
           "avgGain": 5.0,
-          "avgLoss": 0.0,
-          "profitFactor": 99.0,
-          "expectedValue": 5.0
+          "avgLoss": -6.5,
+          "profitFactor": 0.77,
+          "expectedValue": 3.3
         },
         {
           "score": 9,
           "label": "★9",
-          "count": 12,
-          "winRate": 83.3,
-          "avgGain": 5.6,
-          "avgLoss": -1.7,
-          "profitFactor": 3.29,
-          "expectedValue": 4.4
+          "count": 15,
+          "winRate": 80.0,
+          "avgGain": 5.4,
+          "avgLoss": -3.5,
+          "profitFactor": 1.54,
+          "expectedValue": 3.6
         },
         {
           "score": 8,
           "label": "★8",
-          "count": 24,
-          "winRate": 75.0,
-          "avgGain": 9.5,
-          "avgLoss": -1.1,
-          "profitFactor": 8.64,
-          "expectedValue": 6.9
+          "count": 51,
+          "winRate": 84.3,
+          "avgGain": 15.0,
+          "avgLoss": -1.2,
+          "profitFactor": 12.5,
+          "expectedValue": 12.4
         },
         {
           "score": 7,
           "label": "★7",
-          "count": 69,
-          "winRate": 87.0,
-          "avgGain": 8.3,
-          "avgLoss": -2.5,
-          "profitFactor": 3.32,
-          "expectedValue": 6.9
+          "count": 164,
+          "winRate": 86.0,
+          "avgGain": 12.0,
+          "avgLoss": -3.2,
+          "profitFactor": 3.75,
+          "expectedValue": 9.8
         },
         {
           "score": 6,
           "label": "★6",
-          "count": 125,
-          "winRate": 86.4,
-          "avgGain": 8.5,
-          "avgLoss": -2.9,
-          "profitFactor": 2.93,
-          "expectedValue": 6.9
+          "count": 290,
+          "winRate": 90.3,
+          "avgGain": 10.0,
+          "avgLoss": -2.5,
+          "profitFactor": 4.0,
+          "expectedValue": 8.8
         },
         {
           "score": 5,
           "label": "★5以下",
-          "count": 350,
-          "winRate": 80.6,
-          "avgGain": 6.7,
+          "count": 716,
+          "winRate": 83.4,
+          "avgGain": 8.0,
           "avgLoss": -2.1,
-          "profitFactor": 3.19,
-          "expectedValue": 5.0
+          "profitFactor": 3.81,
+          "expectedValue": 6.3
         }
       ],
       "T10": [
@@ -270,52 +270,52 @@
         {
           "score": 9,
           "label": "★9",
-          "count": 18,
-          "winRate": 38.9,
-          "avgGain": 2.9,
+          "count": 19,
+          "winRate": 42.1,
+          "avgGain": 3.2,
           "avgLoss": -4.0,
-          "profitFactor": 0.72,
-          "expectedValue": -1.3
+          "profitFactor": 0.8,
+          "expectedValue": -0.9
         },
         {
           "score": 8,
           "label": "★8",
-          "count": 18,
-          "winRate": 44.4,
-          "avgGain": 3.1,
-          "avgLoss": -3.8,
-          "profitFactor": 0.82,
-          "expectedValue": -0.7
+          "count": 21,
+          "winRate": 47.6,
+          "avgGain": 4.6,
+          "avgLoss": -3.4,
+          "profitFactor": 1.35,
+          "expectedValue": 0.4
         },
         {
           "score": 7,
           "label": "★7",
-          "count": 53,
-          "winRate": 39.6,
-          "avgGain": 3.6,
+          "count": 57,
+          "winRate": 40.4,
+          "avgGain": 4.3,
           "avgLoss": -2.4,
-          "profitFactor": 1.5,
-          "expectedValue": -0.1
+          "profitFactor": 1.79,
+          "expectedValue": 0.3
         },
         {
           "score": 6,
           "label": "★6",
-          "count": 106,
-          "winRate": 41.5,
-          "avgGain": 4.9,
-          "avgLoss": -3.6,
-          "profitFactor": 1.36,
-          "expectedValue": -0.1
+          "count": 113,
+          "winRate": 43.4,
+          "avgGain": 5.1,
+          "avgLoss": -3.5,
+          "profitFactor": 1.46,
+          "expectedValue": 0.2
         },
         {
           "score": 5,
           "label": "★5以下",
-          "count": 326,
-          "winRate": 47.5,
-          "avgGain": 4.9,
-          "avgLoss": -3.1,
-          "profitFactor": 1.58,
-          "expectedValue": 0.7
+          "count": 353,
+          "winRate": 49.3,
+          "avgGain": 5.2,
+          "avgLoss": -3.0,
+          "profitFactor": 1.73,
+          "expectedValue": 1.1
         }
       ],
       "T10": [
@@ -586,52 +586,52 @@
         {
           "score": 9,
           "label": "★9",
-          "count": 4,
-          "winRate": 50.0,
-          "avgGain": 4.3,
-          "avgLoss": -8.5,
-          "profitFactor": 0.51,
-          "expectedValue": -2.1
+          "count": 7,
+          "winRate": 57.1,
+          "avgGain": 5.8,
+          "avgLoss": -8.6,
+          "profitFactor": 0.67,
+          "expectedValue": -0.4
         },
         {
           "score": 8,
           "label": "★8",
-          "count": 11,
-          "winRate": 63.6,
-          "avgGain": 11.0,
-          "avgLoss": -10.1,
-          "profitFactor": 1.09,
-          "expectedValue": 3.3
+          "count": 29,
+          "winRate": 82.8,
+          "avgGain": 13.1,
+          "avgLoss": -8.7,
+          "profitFactor": 1.51,
+          "expectedValue": 9.3
         },
         {
           "score": 7,
           "label": "★7",
-          "count": 26,
-          "winRate": 30.8,
-          "avgGain": 1.7,
-          "avgLoss": -4.4,
-          "profitFactor": 0.39,
-          "expectedValue": -2.6
+          "count": 52,
+          "winRate": 57.7,
+          "avgGain": 9.1,
+          "avgLoss": -5.6,
+          "profitFactor": 1.62,
+          "expectedValue": 2.9
         },
         {
           "score": 6,
           "label": "★6",
-          "count": 36,
-          "winRate": 52.8,
-          "avgGain": 19.2,
-          "avgLoss": -6.1,
-          "profitFactor": 3.15,
-          "expectedValue": 7.3
+          "count": 104,
+          "winRate": 73.1,
+          "avgGain": 12.2,
+          "avgLoss": -5.2,
+          "profitFactor": 2.35,
+          "expectedValue": 7.5
         },
         {
           "score": 5,
           "label": "★5以下",
-          "count": 132,
-          "winRate": 46.2,
-          "avgGain": 4.5,
-          "avgLoss": -3.9,
-          "profitFactor": 1.15,
-          "expectedValue": -0.0
+          "count": 298,
+          "winRate": 63.4,
+          "avgGain": 6.9,
+          "avgLoss": -4.1,
+          "profitFactor": 1.68,
+          "expectedValue": 2.9
         }
       ]
     }
@@ -640,39 +640,39 @@
     {
       "key": "週足上昇同調",
       "name": "週足上昇同調(13週線上向き)",
-      "count": 63,
-      "activeWinRate": 65.1,
-      "inactiveWinRate": 51.3,
-      "contribution": 13.8,
+      "count": 78,
+      "activeWinRate": 67.9,
+      "inactiveWinRate": 60.7,
+      "contribution": 7.2,
       "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +13.8% で良好です。現状維持を推奨します。"
+      "actionAdvice": "勝率寄与 +7.2% で良好です。現状維持を推奨します。"
     },
     {
       "key": "市場リーダーRS上位",
       "name": "市場リーダー株(RS上位)",
-      "count": 112,
-      "activeWinRate": 65.2,
-      "inactiveWinRate": 50.9,
-      "contribution": 14.3,
+      "count": 137,
+      "activeWinRate": 65.7,
+      "inactiveWinRate": 60.6,
+      "contribution": 5.1,
       "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +14.3% で良好です。現状維持を推奨します。"
+      "actionAdvice": "勝率寄与 +5.1% で良好です。現状維持を推奨します。"
     },
     {
       "key": "上値真空地帯",
       "name": "上値真空地帯(頭上出来高<25%)",
-      "count": 146,
-      "activeWinRate": 51.4,
-      "inactiveWinRate": 51.8,
-      "contribution": -0.4,
-      "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 -0.4% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "count": 176,
+      "activeWinRate": 53.4,
+      "inactiveWinRate": 61.4,
+      "contribution": -8.0,
+      "evaluation": "✕ 悪化要因",
+      "actionAdvice": "勝率寄与 -8.0% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "信用裏付シコリ",
       "name": "信用裏付シコリ壁(VAP×買残)",
       "count": 0,
       "activeWinRate": 0.0,
-      "inactiveWinRate": 51.7,
+      "inactiveWinRate": 60.9,
       "contribution": 0.0,
       "evaluation": "－ 蓄積中",
       "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
@@ -680,89 +680,89 @@
     {
       "key": "頭上シコリ注意",
       "name": "頭上シコリ注意(参考計測)",
-      "count": 175,
-      "activeWinRate": 61.1,
-      "inactiveWinRate": 50.8,
-      "contribution": 10.3,
-      "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +10.3% で良好です。現状維持を推奨します。"
+      "count": 252,
+      "activeWinRate": 63.9,
+      "inactiveWinRate": 60.6,
+      "contribution": 3.3,
+      "evaluation": "△ 寄与小",
+      "actionAdvice": "勝率寄与 +3.3% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
       "key": "特級踏み上げ",
       "name": "特級ショートスクイーズ",
-      "count": 44,
-      "activeWinRate": 43.2,
-      "inactiveWinRate": 51.9,
-      "contribution": -8.7,
+      "count": 45,
+      "activeWinRate": 44.4,
+      "inactiveWinRate": 61.2,
+      "contribution": -16.8,
       "evaluation": "✕ 悪化要因",
-      "actionAdvice": "勝率寄与 -8.7% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "勝率寄与 -16.8% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "通常踏み上げ",
       "name": "ショートスクイーズ初動",
-      "count": 31,
-      "activeWinRate": 54.8,
-      "inactiveWinRate": 51.7,
-      "contribution": 3.1,
+      "count": 52,
+      "activeWinRate": 65.4,
+      "inactiveWinRate": 60.8,
+      "contribution": 4.6,
       "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 +3.1% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "actionAdvice": "勝率寄与 +4.6% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
       "key": "アク抜け完了",
       "name": "アク抜け完了(買残減少)",
-      "count": 219,
-      "activeWinRate": 38.8,
-      "inactiveWinRate": 53.3,
-      "contribution": -14.5,
+      "count": 246,
+      "activeWinRate": 40.7,
+      "inactiveWinRate": 63.0,
+      "contribution": -22.3,
       "evaluation": "✕ 悪化要因",
-      "actionAdvice": "勝率寄与 -14.5% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "勝率寄与 -22.3% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "機関アキュムレーション",
       "name": "機関アキュムレーション",
-      "count": 68,
-      "activeWinRate": 44.1,
-      "inactiveWinRate": 52.0,
-      "contribution": -7.9,
+      "count": 76,
+      "activeWinRate": 47.4,
+      "inactiveWinRate": 61.3,
+      "contribution": -13.9,
       "evaluation": "✕ 悪化要因",
-      "actionAdvice": "勝率寄与 -7.9% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "勝率寄与 -13.9% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "陽線出来高急増",
       "name": "陽線で出来高急増(1.5倍)",
-      "count": 161,
-      "activeWinRate": 50.3,
-      "inactiveWinRate": 51.9,
-      "contribution": -1.6,
-      "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 -1.6% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "count": 178,
+      "activeWinRate": 51.1,
+      "inactiveWinRate": 61.6,
+      "contribution": -10.5,
+      "evaluation": "✕ 悪化要因",
+      "actionAdvice": "勝率寄与 -10.5% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "支持線極近",
       "name": "支持線極近(1.0%実体反発)",
-      "count": 32,
-      "activeWinRate": 59.4,
-      "inactiveWinRate": 51.6,
-      "contribution": 7.8,
-      "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +7.8% で良好です。現状維持を推奨します。"
+      "count": 33,
+      "activeWinRate": 57.6,
+      "inactiveWinRate": 60.9,
+      "contribution": -3.3,
+      "evaluation": "△ 寄与小",
+      "actionAdvice": "勝率寄与 -3.3% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
       "key": "RSIゾーン反発",
       "name": "RSIゾーン反発",
-      "count": 579,
-      "activeWinRate": 64.4,
-      "inactiveWinRate": 46.4,
-      "contribution": 18.0,
+      "count": 864,
+      "activeWinRate": 72.9,
+      "inactiveWinRate": 55.1,
+      "contribution": 17.8,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +18.0% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +17.8% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "RSIダブルボトム",
       "name": "RSIダブルボトム",
       "count": 0,
       "activeWinRate": 0.0,
-      "inactiveWinRate": 51.7,
+      "inactiveWinRate": 60.9,
       "contribution": 0.0,
       "evaluation": "－ 蓄積中",
       "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
@@ -770,39 +770,39 @@
     {
       "key": "RSIダイバージェンス",
       "name": "強気ダイバージェンス",
-      "count": 104,
-      "activeWinRate": 55.8,
-      "inactiveWinRate": 51.5,
-      "contribution": 4.3,
-      "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 +4.3% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "count": 189,
+      "activeWinRate": 73.0,
+      "inactiveWinRate": 60.0,
+      "contribution": 13.0,
+      "evaluation": "◯ 有効",
+      "actionAdvice": "勝率寄与 +13.0% で良好です。現状維持を推奨します。"
     },
     {
       "key": "Pre本発射",
       "name": "Preからの本発射",
-      "count": 67,
-      "activeWinRate": 53.7,
-      "inactiveWinRate": 51.7,
-      "contribution": 2.0,
+      "count": 79,
+      "activeWinRate": 58.2,
+      "inactiveWinRate": 61.0,
+      "contribution": -2.8,
       "evaluation": "△ 寄与小",
-      "actionAdvice": "勝率寄与 +2.0% で中立です。条件の厳格化や参考指標化を検討してください。"
+      "actionAdvice": "勝率寄与 -2.8% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
       "key": "地合い強気",
       "name": "地合い強気(逆行高)",
       "count": 316,
       "activeWinRate": 29.1,
-      "inactiveWinRate": 56.1,
-      "contribution": -27.0,
+      "inactiveWinRate": 65.2,
+      "contribution": -36.1,
       "evaluation": "✕ 悪化要因",
-      "actionAdvice": "勝率寄与 -27.0% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "勝率寄与 -36.1% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "出来高枯渇",
       "name": "出来高枯渇(中央値0.5倍以下)",
       "count": 0,
       "activeWinRate": 0.0,
-      "inactiveWinRate": 51.7,
+      "inactiveWinRate": 60.9,
       "contribution": 0.0,
       "evaluation": "－ 蓄積中",
       "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
@@ -810,82 +810,82 @@
     {
       "key": "権利落ち直前",
       "name": "権利落ち直前(要回避)",
-      "count": 0,
-      "activeWinRate": 0.0,
-      "inactiveWinRate": 51.7,
-      "contribution": 0.0,
-      "evaluation": "－ 蓄積中",
-      "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
+      "count": 6,
+      "activeWinRate": 83.3,
+      "inactiveWinRate": 60.8,
+      "contribution": 22.5,
+      "evaluation": "◎ 極めて優秀",
+      "actionAdvice": "勝率寄与 +22.5% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "ATR低(<1.5%)",
       "name": "ボラ帯: ATR低(<1.5%)",
-      "count": 92,
-      "activeWinRate": 40.2,
-      "inactiveWinRate": 52.3,
-      "contribution": -12.1,
+      "count": 134,
+      "activeWinRate": 44.0,
+      "inactiveWinRate": 61.8,
+      "contribution": -17.8,
       "evaluation": "✕ 悪化要因",
-      "actionAdvice": "勝率寄与 -12.1% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "勝率寄与 -17.8% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "ATR中(1.5-4.0%)",
       "name": "ボラ帯: ATR中(1.5-4.0%)",
-      "count": 345,
-      "activeWinRate": 62.6,
-      "inactiveWinRate": 49.4,
-      "contribution": 13.2,
+      "count": 475,
+      "activeWinRate": 66.5,
+      "inactiveWinRate": 59.7,
+      "contribution": 6.8,
       "evaluation": "◯ 有効",
-      "actionAdvice": "勝率寄与 +13.2% で良好です。現状維持を推奨します。"
+      "actionAdvice": "勝率寄与 +6.8% で良好です。現状維持を推奨します。"
     },
     {
       "key": "ATR高(>4.0%)",
       "name": "ボラ帯: ATR高(>4.0%)",
-      "count": 606,
-      "activeWinRate": 83.2,
-      "inactiveWinRate": 37.7,
-      "contribution": 45.5,
+      "count": 1133,
+      "activeWinRate": 87.2,
+      "inactiveWinRate": 41.4,
+      "contribution": 45.8,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +45.5% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +45.8% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "代金1億未満",
       "name": "売買代金: 1億円未満",
-      "count": 451,
-      "activeWinRate": 68.1,
-      "inactiveWinRate": 46.9,
-      "contribution": 21.2,
+      "count": 705,
+      "activeWinRate": 72.9,
+      "inactiveWinRate": 56.6,
+      "contribution": 16.3,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +21.2% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +16.3% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "代金1-5億",
       "name": "売買代金: 1〜5億円",
-      "count": 261,
-      "activeWinRate": 68.6,
-      "inactiveWinRate": 49.1,
-      "contribution": 19.5,
+      "count": 418,
+      "activeWinRate": 74.4,
+      "inactiveWinRate": 58.4,
+      "contribution": 16.0,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +19.5% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +16.0% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "代金5-30億",
       "name": "売買代金: 5〜30億円",
-      "count": 209,
-      "activeWinRate": 77.5,
-      "inactiveWinRate": 48.7,
-      "contribution": 28.8,
+      "count": 383,
+      "activeWinRate": 83.6,
+      "inactiveWinRate": 57.1,
+      "contribution": 26.5,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +28.8% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +26.5% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     },
     {
       "key": "代金30億以上",
       "name": "売買代金: 30億円以上",
-      "count": 122,
-      "activeWinRate": 89.3,
-      "inactiveWinRate": 49.2,
-      "contribution": 40.1,
+      "count": 236,
+      "activeWinRate": 92.4,
+      "inactiveWinRate": 57.8,
+      "contribution": 34.6,
       "evaluation": "◎ 極めて優秀",
-      "actionAdvice": "勝率寄与 +40.1% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+      "actionAdvice": "勝率寄与 +34.6% と極めて強力です。現在の配点を維持、または増点を推奨します。"
     }
   ],
   "sell": {
@@ -906,52 +906,52 @@
           {
             "score": 9,
             "label": "★9",
-            "count": 16,
-            "winRate": 62.5,
-            "avgGain": 8.5,
-            "avgLoss": -0.6,
-            "profitFactor": 14.17,
-            "expectedValue": 5.1
+            "count": 26,
+            "winRate": 53.8,
+            "avgGain": 6.4,
+            "avgLoss": -2.2,
+            "profitFactor": 2.91,
+            "expectedValue": 2.4
           },
           {
             "score": 8,
             "label": "★8",
-            "count": 54,
-            "winRate": 37.0,
-            "avgGain": 2.2,
-            "avgLoss": -1.9,
-            "profitFactor": 1.16,
-            "expectedValue": -0.4
+            "count": 78,
+            "winRate": 38.5,
+            "avgGain": 2.0,
+            "avgLoss": -2.3,
+            "profitFactor": 0.87,
+            "expectedValue": -0.7
           },
           {
             "score": 7,
             "label": "★7",
-            "count": 81,
-            "winRate": 42.0,
-            "avgGain": 1.8,
-            "avgLoss": -2.7,
-            "profitFactor": 0.67,
-            "expectedValue": -0.8
+            "count": 130,
+            "winRate": 46.2,
+            "avgGain": 1.6,
+            "avgLoss": -2.5,
+            "profitFactor": 0.64,
+            "expectedValue": -0.6
           },
           {
             "score": 6,
             "label": "★6",
-            "count": 92,
-            "winRate": 46.7,
-            "avgGain": 1.5,
-            "avgLoss": -2.6,
-            "profitFactor": 0.58,
-            "expectedValue": -0.7
+            "count": 126,
+            "winRate": 46.0,
+            "avgGain": 1.7,
+            "avgLoss": -2.3,
+            "profitFactor": 0.74,
+            "expectedValue": -0.5
           },
           {
             "score": 5,
             "label": "★5以下",
-            "count": 85,
-            "winRate": 49.4,
-            "avgGain": 5.2,
-            "avgLoss": -2.4,
-            "profitFactor": 2.17,
-            "expectedValue": 1.4
+            "count": 107,
+            "winRate": 47.7,
+            "avgGain": 4.7,
+            "avgLoss": -2.5,
+            "profitFactor": 1.88,
+            "expectedValue": 0.9
           }
         ],
         "T10": [
@@ -1033,52 +1033,52 @@
           {
             "score": 9,
             "label": "★9",
-            "count": 9,
-            "winRate": 55.6,
-            "avgGain": 15.6,
-            "avgLoss": -0.9,
-            "profitFactor": 17.33,
-            "expectedValue": 8.3
+            "count": 16,
+            "winRate": 50.0,
+            "avgGain": 10.3,
+            "avgLoss": -1.6,
+            "profitFactor": 6.44,
+            "expectedValue": 4.3
           },
           {
             "score": 8,
             "label": "★8",
-            "count": 13,
-            "winRate": 46.2,
-            "avgGain": 1.3,
-            "avgLoss": -2.0,
-            "profitFactor": 0.65,
-            "expectedValue": -0.5
+            "count": 37,
+            "winRate": 43.2,
+            "avgGain": 1.6,
+            "avgLoss": -2.9,
+            "profitFactor": 0.55,
+            "expectedValue": -0.9
           },
           {
             "score": 7,
             "label": "★7",
-            "count": 14,
-            "winRate": 42.9,
+            "count": 57,
+            "winRate": 49.1,
             "avgGain": 1.6,
             "avgLoss": -1.7,
             "profitFactor": 0.94,
-            "expectedValue": -0.3
+            "expectedValue": -0.1
           },
           {
             "score": 6,
             "label": "★6",
-            "count": 20,
-            "winRate": 55.0,
-            "avgGain": 2.1,
-            "avgLoss": -2.4,
-            "profitFactor": 0.88,
+            "count": 47,
+            "winRate": 48.9,
+            "avgGain": 2.2,
+            "avgLoss": -2.0,
+            "profitFactor": 1.1,
             "expectedValue": 0.1
           },
           {
             "score": 5,
             "label": "★5以下",
-            "count": 12,
-            "winRate": 58.3,
-            "avgGain": 2.3,
+            "count": 33,
+            "winRate": 45.5,
+            "avgGain": 2.5,
             "avgLoss": -2.8,
-            "profitFactor": 0.82,
-            "expectedValue": 0.2
+            "profitFactor": 0.89,
+            "expectedValue": -0.4
           }
         ],
         "T10": [
@@ -1160,12 +1160,12 @@
           {
             "score": 9,
             "label": "★9",
-            "count": 0,
-            "winRate": 0.0,
-            "avgGain": 0.0,
-            "avgLoss": 0.0,
-            "profitFactor": 0.0,
-            "expectedValue": 0.0
+            "count": 3,
+            "winRate": 33.3,
+            "avgGain": 0.6,
+            "avgLoss": -6.6,
+            "profitFactor": 0.09,
+            "expectedValue": -4.2
           },
           {
             "score": 8,
@@ -1180,32 +1180,32 @@
           {
             "score": 7,
             "label": "★7",
-            "count": 2,
-            "winRate": 50.0,
-            "avgGain": 1.3,
-            "avgLoss": -0.7,
-            "profitFactor": 1.86,
-            "expectedValue": 0.3
+            "count": 8,
+            "winRate": 62.5,
+            "avgGain": 0.9,
+            "avgLoss": -4.4,
+            "profitFactor": 0.2,
+            "expectedValue": -1.1
           },
           {
             "score": 6,
             "label": "★6",
-            "count": 6,
-            "winRate": 16.7,
-            "avgGain": 0.1,
-            "avgLoss": -2.4,
-            "profitFactor": 0.04,
-            "expectedValue": -2.0
+            "count": 13,
+            "winRate": 30.8,
+            "avgGain": 1.4,
+            "avgLoss": -2.1,
+            "profitFactor": 0.67,
+            "expectedValue": -1.0
           },
           {
             "score": 5,
             "label": "★5以下",
-            "count": 9,
-            "winRate": 33.3,
-            "avgGain": 2.0,
+            "count": 10,
+            "winRate": 40.0,
+            "avgGain": 1.5,
             "avgLoss": -1.9,
-            "profitFactor": 1.05,
-            "expectedValue": -0.6
+            "profitFactor": 0.79,
+            "expectedValue": -0.5
           }
         ],
         "T10": [
@@ -1530,39 +1530,39 @@
       {
         "key": "週足下降同調",
         "name": "週足下降同調(13週線下向き)",
-        "count": 129,
-        "activeWinRate": 46.5,
-        "inactiveWinRate": 44.6,
-        "contribution": 1.9,
+        "count": 218,
+        "activeWinRate": 47.7,
+        "inactiveWinRate": 43.7,
+        "contribution": 4.0,
         "evaluation": "△ 寄与小",
-        "actionAdvice": "勝率寄与 +1.9% で中立です。条件の厳格化や参考指標化を検討してください。"
+        "actionAdvice": "勝率寄与 +4.0% で中立です。条件の厳格化や参考指標化を検討してください。"
       },
       {
         "key": "頭上シコリ天井",
         "name": "頭上シコリ天井(戻り壁)",
-        "count": 150,
-        "activeWinRate": 45.3,
-        "inactiveWinRate": 45.4,
-        "contribution": -0.1,
-        "evaluation": "△ 寄与小",
-        "actionAdvice": "勝率寄与 -0.1% で中立です。条件の厳格化や参考指標化を検討してください。"
+        "count": 243,
+        "activeWinRate": 48.1,
+        "inactiveWinRate": 42.8,
+        "contribution": 5.3,
+        "evaluation": "◯ 有効",
+        "actionAdvice": "勝率寄与 +5.3% で良好です。現状維持を推奨します。"
       },
       {
         "key": "大陰線・上髭天井",
         "name": "大陰線/上髭天井反落",
-        "count": 198,
-        "activeWinRate": 45.5,
-        "inactiveWinRate": 45.2,
-        "contribution": 0.3,
-        "evaluation": "△ 寄与小",
-        "actionAdvice": "勝率寄与 +0.3% で中立です。条件の厳格化や参考指標化を検討してください。"
+        "count": 235,
+        "activeWinRate": 42.6,
+        "inactiveWinRate": 48.5,
+        "contribution": -5.9,
+        "evaluation": "✕ 悪化要因",
+        "actionAdvice": "勝率寄与 -5.9% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
       },
       {
         "key": "市場劣後RS下位",
         "name": "市場劣後株(RS下位25%)",
         "count": 0,
         "activeWinRate": 0.0,
-        "inactiveWinRate": 45.3,
+        "inactiveWinRate": 45.6,
         "contribution": 0.0,
         "evaluation": "－ 蓄積中",
         "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
@@ -1570,39 +1570,39 @@
       {
         "key": "RSI天井反落",
         "name": "RSI天井圏反落",
-        "count": 34,
-        "activeWinRate": 32.4,
-        "inactiveWinRate": 46.8,
-        "contribution": -14.4,
+        "count": 49,
+        "activeWinRate": 28.6,
+        "inactiveWinRate": 47.5,
+        "contribution": -18.9,
         "evaluation": "✕ 悪化要因",
-        "actionAdvice": "勝率寄与 -14.4% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+        "actionAdvice": "勝率寄与 -18.9% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
       },
       {
         "key": "買長投げ連鎖",
         "name": "買長＆シコり投げ連鎖",
-        "count": 29,
-        "activeWinRate": 20.7,
-        "inactiveWinRate": 47.7,
-        "contribution": -27.0,
+        "count": 41,
+        "activeWinRate": 29.3,
+        "inactiveWinRate": 47.1,
+        "contribution": -17.8,
         "evaluation": "✕ 悪化要因",
-        "actionAdvice": "勝率寄与 -27.0% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+        "actionAdvice": "勝率寄与 -17.8% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
       },
       {
         "key": "陰線出来高急増",
         "name": "陰線で出来高急増(1.5倍)",
-        "count": 14,
-        "activeWinRate": 42.9,
+        "count": 15,
+        "activeWinRate": 46.7,
         "inactiveWinRate": 45.5,
-        "contribution": -2.6,
+        "contribution": 1.2,
         "evaluation": "△ 寄与小",
-        "actionAdvice": "勝率寄与 -2.6% で中立です。条件の厳格化や参考指標化を検討してください。"
+        "actionAdvice": "勝率寄与 +1.2% で中立です。条件の厳格化や参考指標化を検討してください。"
       },
       {
         "key": "出来高枯渇",
         "name": "出来高枯渇(中央値0.5倍以下)",
         "count": 0,
         "activeWinRate": 0.0,
-        "inactiveWinRate": 45.3,
+        "inactiveWinRate": 45.6,
         "contribution": 0.0,
         "evaluation": "－ 蓄積中",
         "actionAdvice": "現在データを蓄積中です（サンプル不足）。"
@@ -1610,52 +1610,52 @@
       {
         "key": "抵抗線極近",
         "name": "抵抗線極近の戻り売り",
-        "count": 2,
-        "activeWinRate": 50.0,
-        "inactiveWinRate": 45.3,
-        "contribution": 4.7,
+        "count": 14,
+        "activeWinRate": 42.9,
+        "inactiveWinRate": 45.6,
+        "contribution": -2.7,
         "evaluation": "△ 寄与小",
-        "actionAdvice": "勝率寄与 +4.7% で中立です。条件の厳格化や参考指標化を検討してください。"
+        "actionAdvice": "勝率寄与 -2.7% で中立です。条件の厳格化や参考指標化を検討してください。"
       },
       {
         "key": "Pre本発射",
         "name": "Preからの本発射",
-        "count": 16,
-        "activeWinRate": 62.5,
-        "inactiveWinRate": 44.5,
-        "contribution": 18.0,
+        "count": 43,
+        "activeWinRate": 60.5,
+        "inactiveWinRate": 44.1,
+        "contribution": 16.4,
         "evaluation": "◎ 極めて優秀",
-        "actionAdvice": "勝率寄与 +18.0% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+        "actionAdvice": "勝率寄与 +16.4% と極めて強力です。現在の配点を維持、または増点を推奨します。"
       },
       {
         "key": "地合い逆行安",
         "name": "地合い逆行安",
         "count": 29,
         "activeWinRate": 65.5,
-        "inactiveWinRate": 43.4,
-        "contribution": 22.1,
+        "inactiveWinRate": 44.2,
+        "contribution": 21.3,
         "evaluation": "◎ 極めて優秀",
-        "actionAdvice": "勝率寄与 +22.1% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+        "actionAdvice": "勝率寄与 +21.3% と極めて強力です。現在の配点を維持、または増点を推奨します。"
       },
       {
         "key": "ATR中(1.5-4.0%)",
         "name": "ボラ帯: ATR中(1.5-4.0%)",
-        "count": 254,
-        "activeWinRate": 45.7,
-        "inactiveWinRate": 44.3,
-        "contribution": 1.4,
+        "count": 368,
+        "activeWinRate": 44.8,
+        "inactiveWinRate": 48.1,
+        "contribution": -3.3,
         "evaluation": "△ 寄与小",
-        "actionAdvice": "勝率寄与 +1.4% で中立です。条件の厳格化や参考指標化を検討してください。"
+        "actionAdvice": "勝率寄与 -3.3% で中立です。条件の厳格化や参考指標化を検討してください。"
       },
       {
         "key": "ATR高(>4.0%)",
         "name": "ボラ帯: ATR高(>4.0%)",
-        "count": 43,
-        "activeWinRate": 23.3,
-        "inactiveWinRate": 48.6,
-        "contribution": -25.3,
+        "count": 49,
+        "activeWinRate": 22.4,
+        "inactiveWinRate": 48.2,
+        "contribution": -25.8,
         "evaluation": "✕ 悪化要因",
-        "actionAdvice": "勝率寄与 -25.3% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
+        "actionAdvice": "勝率寄与 -25.8% と全体平均を下回っています。条件の見直しまたは除外を推奨します。"
       }
     ]
   }
