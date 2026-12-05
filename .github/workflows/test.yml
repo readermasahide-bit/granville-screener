@@ -4,13 +4,14 @@ on:
   push:
     branches-ignore:
       - main
+      - test-preview
   pull_request:
     branches:
       - main
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   e2e-test:
@@ -39,10 +40,36 @@ jobs:
         run: |
           python tests/test_e2e.py
 
-      - name: Upload HTML Preview Screenshots
+      - name: Publish Preview Screenshots & Summary
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: html-preview-screenshots
-          path: test-artifacts/
-          retention-days: 7
+        run: |
+          if ! ls test-artifacts/*.png >/dev/null 2>&1; then
+            echo "No preview screenshots generated." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          mkdir -p /tmp/preview-imgs
+          cp test-artifacts/*.png /tmp/preview-imgs/
+
+          git checkout --orphan test-preview
+          git rm -rf . >/dev/null 2>&1 || true
+          cp /tmp/preview-imgs/*.png .
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add *.png
+          git commit -m "Preview screenshots (#${GITHUB_RUN_NUMBER})"
+          git push --force origin test-preview
+
+          BASE_BLOB="https://github.com/${GITHUB_REPOSITORY}/blob/test-preview"
+          {
+            echo "## HTML Preview Screenshots"
+            echo ""
+            for img in screener.png tracker.png notes.png; do
+              if [ -f "$img" ]; then
+                echo "### [${img}](${BASE_BLOB}/${img})"
+                echo "![${img}](${BASE_BLOB}/${img}?raw=true)"
+                echo ""
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
