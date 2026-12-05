@@ -164,13 +164,77 @@ def build_synthetic_site(temp_dir: Path):
             {
                 "key": "週足上昇同調",
                 "name": "週足上昇同調(13週線上向き)",
+                "role": "BONUS",
+                "points": "+1",
                 "count": 15,
                 "activeWinRate": 66.7,
                 "inactiveWinRate": 50.0,
                 "contribution": 16.7,
                 "evaluation": "◎ 極めて優秀",
-                "actionAdvice": "テストデータ",
-            }
+                "actionAdvice": "テストデータ(加点)",
+            },
+            {
+                "key": "出来高枯渇",
+                "name": "出来高枯渇(中央値0.5倍以下)",
+                "role": "PENALTY",
+                "points": "-1",
+                "count": 12,
+                "activeWinRate": 33.3,
+                "inactiveWinRate": 55.0,
+                "contribution": -21.7,
+                "evaluation": "◎ 減点極めて有効",
+                "actionAdvice": "テストデータ(減点)",
+            },
+        ],
+        "allFactors": [
+            {
+                "key": "週足上昇同調",
+                "name": "週足上昇同調(13週線上向き)",
+                "role": "BONUS",
+                "points": "+1",
+                "count": 15,
+                "activeWinRate": 66.7,
+                "inactiveWinRate": 50.0,
+                "contribution": 16.7,
+                "evaluation": "◎ 極めて優秀",
+                "actionAdvice": "テストデータ(加点)",
+            },
+            {
+                "key": "出来高枯渇",
+                "name": "出来高枯渇(中央値0.5倍以下)",
+                "role": "PENALTY",
+                "points": "-1",
+                "count": 12,
+                "activeWinRate": 33.3,
+                "inactiveWinRate": 55.0,
+                "contribution": -21.7,
+                "evaluation": "◎ 減点極めて有効",
+                "actionAdvice": "テストデータ(減点)",
+            },
+            {
+                "key": "ATR中(1.5-4.0%)",
+                "name": "ボラ帯: ATR中(1.5-4.0%)",
+                "role": "ATTR",
+                "points": "±0",
+                "count": 20,
+                "activeWinRate": 52.0,
+                "inactiveWinRate": 50.0,
+                "contribution": 2.0,
+                "evaluation": "➡️ 中立傾向",
+                "actionAdvice": "テストデータ(属性)",
+            },
+            {
+                "key": "未知テストタグ",
+                "name": "未知テストタグ（自動検出）",
+                "role": "UNREGISTERED",
+                "points": "?",
+                "count": 5,
+                "activeWinRate": 60.0,
+                "inactiveWinRate": 50.0,
+                "contribution": 10.0,
+                "evaluation": "🆕 未登録(蓄積中)",
+                "actionAdvice": "テストデータ(自動検出)",
+            },
         ],
     }
     tracker_summary = {**tracker_block, "sell": tracker_block}
@@ -259,6 +323,19 @@ def run_browser_checks(serve_dir: Path, label: str, capture_screenshots: bool):
             factor_rows = page.locator("#trackerFactorTableBody tr").count()
             assert score_rows > 0, f"[{label}] #trackerScoreTableBody has 0 rows!"
             assert factor_rows > 0, f"[{label}] #trackerFactorTableBody has 0 rows!"
+
+            # Test factor mode sub-tabs (#btnFactorModeAll / #btnFactorModeScored)
+            if page.locator("#btnFactorModeAll").count() > 0:
+                page.click("#btnFactorModeAll")
+                page.wait_for_timeout(200)
+                all_factor_rows = page.locator("#trackerFactorTableBody tr").count()
+                assert all_factor_rows > 0, f"[{label}] #trackerFactorTableBody has 0 rows in ALL mode!"
+                if label == "synthetic":
+                    assert all_factor_rows == 4, f"[{label}] expected 4 rows in ALL mode, got {all_factor_rows}"
+                page.click("#btnFactorModeScored")
+                page.wait_for_timeout(200)
+                scored_rows_after = page.locator("#trackerFactorTableBody tr").count()
+                assert scored_rows_after == factor_rows, f"[{label}] SCORED mode row count mismatch after toggle!"
 
             if capture_screenshots:
                 page.screenshot(path=str(ARTIFACT_DIR / "tracker.png"), full_page=True)
