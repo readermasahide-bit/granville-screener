@@ -114,7 +114,12 @@ def build_synthetic_site(temp_dir: Path):
         "marketRegime": {
             "status": "BUY_AGGRESSIVE",
             "label": "🟢 買い向かい時",
-            "detail": "テスト環境",
+            "badgeClass": "bg-emerald-950/80 text-emerald-300 border border-emerald-500/40",
+            "advice": "テスト環境",
+            "advanceCount": 2100,
+            "advanceRatio": 60.0,
+            "declineCount": 1300,
+            "medianChange": 0.45,
         },
     }
 
@@ -226,12 +231,20 @@ def run_browser_checks(serve_dir: Path, label: str, capture_screenshots: bool):
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector("#viewScreener:not(.hidden)")
 
+            assert not page_errors, f"[{label}] Uncaught page errors on load: {page_errors}"
+            assert not console_errors, f"[{label}] Console errors on load: {console_errors}"
+            assert not http_errors, f"[{label}] HTTP >= 400 errors on load: {http_errors}"
+
             # Ensure all-score filter works and rows are rendered
             if page.locator("#btnFilterScoreAll").count() > 0:
                 page.click("#btnFilterScoreAll")
                 page.wait_for_timeout(300)
 
-            screener_rows = page.locator("#resultTableBody tr").count()
+            screener_rows = (
+                page.locator("#resultTableBody tr[data-ticker]").count()
+                if label == "synthetic"
+                else page.locator("#resultTableBody tr").count()
+            )
             assert screener_rows > 0, f"[{label}] #resultTableBody has 0 rows!"
 
             if capture_screenshots:
