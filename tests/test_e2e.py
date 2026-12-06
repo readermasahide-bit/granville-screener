@@ -40,7 +40,20 @@ def validate_json_directory(data_dir: Path):
     assert json_files, f"No JSON files found in {data_dir}"
     for path in json_files:
         raw = path.read_text(encoding="utf-8")
-        json.loads(raw, parse_constant=reject_nan_inf)
+        data = json.loads(raw, parse_constant=reject_nan_inf)
+        if path.name == "tracker_summary.json":
+            for side_name, block in [("buy", data), ("sell", data.get("sell"))]:
+                assert isinstance(block, dict), f"Missing {side_name} block in tracker_summary.json"
+                factors = block.get("factors", [])
+                all_factors = block.get("allFactors", [])
+                assert all(f.get("role") in ("BONUS", "PENALTY") for f in factors), (
+                    f"[{side_name}] Non-scored factor found in factors"
+                )
+                factor_keys = {f.get("key") for f in factors}
+                all_keys = {f.get("key") for f in all_factors}
+                assert factor_keys.issubset(all_keys), (
+                    f"[{side_name}] factors keys are not a subset of allFactors"
+                )
 
 
 def build_synthetic_site(temp_dir: Path):
@@ -324,6 +337,9 @@ def run_browser_checks(serve_dir: Path, label: str, capture_screenshots: bool):
             assert score_rows > 0, f"[{label}] #trackerScoreTableBody has 0 rows!"
             assert factor_rows > 0, f"[{label}] #trackerFactorTableBody has 0 rows!"
 
+            if capture_screenshots:
+                page.screenshot(path=str(ARTIFACT_DIR / "tracker.png"), full_page=True)
+
             # Test factor mode sub-tabs (#btnFactorModeAll / #btnFactorModeScored)
             if page.locator("#btnFactorModeAll").count() > 0:
                 page.click("#btnFactorModeAll")
@@ -332,13 +348,23 @@ def run_browser_checks(serve_dir: Path, label: str, capture_screenshots: bool):
                 assert all_factor_rows > 0, f"[{label}] #trackerFactorTableBody has 0 rows in ALL mode!"
                 if label == "synthetic":
                     assert all_factor_rows == 4, f"[{label}] expected 4 rows in ALL mode, got {all_factor_rows}"
+                if capture_screenshots:
+                    page.screenshot(path=str(ARTIFACT_DIR / "tracker_all.png"), full_page=True)
                 page.click("#btnFactorModeScored")
                 page.wait_for_timeout(200)
                 scored_rows_after = page.locator("#trackerFactorTableBody tr").count()
                 assert scored_rows_after == factor_rows, f"[{label}] SCORED mode row count mismatch after toggle!"
 
-            if capture_screenshots:
-                page.screenshot(path=str(ARTIFACT_DIR / "tracker.png"), full_page=True)
+            # Test SELL direction tab (#btnDirSell)
+            if page.locator("#btnDirSell").count() > 0:
+                page.click("#btnDirSell")
+                page.wait_for_timeout(200)
+                sell_factor_rows = page.locator("#trackerFactorTableBody tr").count()
+                assert sell_factor_rows > 0, f"[{label}] #trackerFactorTableBody has 0 rows in SELL mode!"
+                if capture_screenshots:
+                    page.screenshot(path=str(ARTIFACT_DIR / "tracker_sell.png"), full_page=True)
+                page.click("#btnDirBuy")
+                page.wait_for_timeout(200)
 
             # Switch to Trade Notes view
             page.click("#navViewNotes")

@@ -57,21 +57,41 @@ jobs:
           mkdir -p /tmp/preview-imgs
           cp test-artifacts/*.png /tmp/preview-imgs/
 
-          git checkout --orphan test-preview
-          git rm -rf . >/dev/null 2>&1 || true
-          cp /tmp/preview-imgs/*.png .
+          # Clean temporary test changes (e.g. recalculated tracker_summary.json) before branch switch
+          git reset --hard HEAD
+          git clean -fd
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add *.png
-          git commit -m "Preview screenshots (#${GITHUB_RUN_NUMBER})"
-          git push --force origin test-preview
 
-          BASE_BLOB="https://github.com/${GITHUB_REPOSITORY}/blob/test-preview"
+          PREVIEW_SHA=""
+          for attempt in 1 2 3; do
+            if git ls-remote --exit-code --heads origin test-preview >/dev/null 2>&1; then
+              git fetch origin test-preview
+              git checkout -B test-preview origin/test-preview
+            else
+              git checkout --orphan test-preview
+              git rm -rf . >/dev/null 2>&1 || true
+            fi
+
+            rm -f *.png
+            cp /tmp/preview-imgs/*.png .
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "Preview screenshots (#${GITHUB_RUN_NUMBER})"
+            fi
+            PREVIEW_SHA=$(git rev-parse HEAD)
+            if git push origin test-preview; then
+              break
+            fi
+            sleep 2
+          done
+
+          BASE_BLOB="https://github.com/${GITHUB_REPOSITORY}/blob/${PREVIEW_SHA}"
           {
             echo "## HTML Preview Screenshots"
             echo ""
-            for img in screener.png tracker.png notes.png; do
+            for img in screener.png tracker.png tracker_all.png tracker_sell.png notes.png; do
               if [ -f "$img" ]; then
                 echo "### [${img}](${BASE_BLOB}/${img})"
                 echo "![${img}](${BASE_BLOB}/${img}?raw=true)"
