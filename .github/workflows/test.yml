@@ -36,6 +36,12 @@ jobs:
         run: |
           python -m py_compile app.py fetch_tse_margin.py
 
+      - name: Recalculate Tracker Summary (Offline Preview)
+        run: |
+          if [ -f data/shadow_trades.json ]; then
+            python app.py --recalc-tracker
+          fi
+
       - name: Run JSON Contract & HTML E2E Tests
         run: |
           python tests/test_e2e.py

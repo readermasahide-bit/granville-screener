@@ -1,5 +1,6 @@
 import io
 import os
+import sys
 import json
 import time
 import requests
@@ -97,6 +98,276 @@ def safe_float(val, default=0.0):
         return default if (math.isnan(f) or math.isinf(f)) else f
     except Exception:
         return default
+
+
+def build_score_table(trades_pool, return_key):
+    scores_def = [10, 9, 8, 7, 6, 5]
+    table_rows = []
+
+    for sc in scores_def:
+        if sc == 5:
+            matched = [t for t in trades_pool if t.get("score", 5) <= 5 and return_key in t]
+            label = "★5以下"
+        else:
+            matched = [t for t in trades_pool if t.get("score") == sc and return_key in t]
+            label = f"★{sc}"
+
+        count = len(matched)
+        if count == 0:
+            table_rows.append({
+                "score": sc, "label": label, "count": 0, "winRate": 0.0,
+                "avgGain": 0.0, "avgLoss": 0.0, "profitFactor": 0.0, "expectedValue": 0.0
+            })
+            continue
+
+        returns = [float(t[return_key]) for t in matched]
+        wins = [r for r in returns if r > 0]
+        losses = [r for r in returns if r <= 0]
+
+        win_rate = round((len(wins) / count) * 100, 1)
+        avg_gain = round(float(pd.Series(wins).mean()), 1) if wins else 0.0
+        avg_loss = round(float(pd.Series(losses).mean()), 1) if losses else 0.0
+
+        if abs(avg_loss) > 0:
+            pf = round(avg_gain / abs(avg_loss), 2)
+        else:
+            pf = 99.0 if avg_gain > 0 else 0.0
+
+        expected_val = round(float(pd.Series(returns).mean()), 1)
+
+        table_rows.append({
+            "score": sc, "label": label, "count": count, "winRate": win_rate,
+            "avgGain": avg_gain, "avgLoss": avg_loss, "profitFactor": pf, "expectedValue": expected_val
+        })
+    return table_rows
+
+
+MIN_FACTOR_SAMPLE_COUNT = 10
+
+
+def evaluate_factor_stats(f_key, f_name, f_role, f_points, trades_with_t5, base_win_rate):
+    active_pool = [t for t in trades_with_t5 if f_key in t.get("factor_keys", [])]
+    inactive_pool = [t for t in trades_with_t5 if f_key not in t.get("factor_keys", [])]
+
+    act_count = len(active_pool)
+    if act_count == 0:
+        return {
+            "key": f_key, "name": f_name, "role": f_role, "points": f_points,
+            "count": 0, "activeWinRate": 0.0, "inactiveWinRate": base_win_rate,
+            "contribution": 0.0, "evaluation": "－ 蓄積中",
+            "actionAdvice": f"現在データを蓄積中です（0/{MIN_FACTOR_SAMPLE_COUNT}件・サンプル不足）。"
+        }
+
+    act_wins = len([t for t in active_pool if float(t["return_T5"]) > 0])
+    act_rate = round((act_wins / act_count) * 100, 1)
+
+    inact_wins = len([t for t in inactive_pool if float(t["return_T5"]) > 0])
+    inact_rate = round((inact_wins / len(inactive_pool)) * 100, 1) if inactive_pool else base_win_rate
+
+    contrib = round(act_rate - inact_rate, 1)
+
+    if act_count < MIN_FACTOR_SAMPLE_COUNT:
+        eval_badge = "🆕 未登録(蓄積中)" if f_role == "UNREGISTERED" else "－ 蓄積中"
+        advice = (
+            f"カタログ未登録のfactor_keyです（{act_count}/{MIN_FACTOR_SAMPLE_COUNT}件・参考寄与 {contrib:+}%）。"
+            if f_role == "UNREGISTERED"
+            else f"現在データを蓄積中です（{act_count}/{MIN_FACTOR_SAMPLE_COUNT}件・参考寄与 {contrib:+}%）。"
+        )
+    elif f_role == "BONUS":
+        if contrib >= 15.0:
+            eval_badge = "◎ 極めて優秀"
+            advice = f"加点ルールとして勝率寄与 +{contrib}% と極めて強力です。現在の配点を維持、または増点を推奨します。"
+        elif contrib >= 5.0:
+            eval_badge = "◯ 有効"
+            advice = f"加点ルールとして勝率寄与 +{contrib}% で良好です。現状維持を推奨します。"
+        elif contrib >= -5.0:
+            eval_badge = "△ 寄与小"
+            advice = f"加点ルールですが勝率寄与 {contrib:+}% で中立です。条件の厳格化や参考指標化を検討してください。"
+        else:
+            eval_badge = "✕ 要見直し"
+            advice = f"加点ルールですが勝率寄与 {contrib:+}% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
+    elif f_role == "PENALTY":
+        if contrib <= -15.0:
+            eval_badge = "◎ 減点極めて有効"
+            advice = f"減点ルールとして勝率寄与 {contrib:+}% の銘柄を的確に抑止できています。現状維持を推奨します。"
+        elif contrib <= -5.0:
+            eval_badge = "◯ 減点有効"
+            advice = f"減点ルールとして勝率寄与 {contrib:+}% で想定通り機能しています。現状維持を推奨します。"
+        elif contrib < 5.0:
+            eval_badge = "△ 寄与小"
+            advice = f"減点ルールですが勝率寄与 {contrib:+}% で中立です。条件の厳格化や廃止を検討してください。"
+        else:
+            eval_badge = "✕ 要見直し"
+            advice = f"減点ルールですが勝率寄与 +{contrib}% と非点灯を上回っています（過剰減点）。減点条件の緩和または廃止を推奨します。"
+    elif f_role == "EXEMPT":
+        if contrib >= 5.0:
+            eval_badge = "📈 優位傾向"
+            advice = f"減点免除ルールが機能し勝率寄与 +{contrib}% です（配点±0）。"
+        elif contrib <= -5.0:
+            eval_badge = "📉 劣後傾向"
+            advice = f"減点免除対象ですが勝率寄与 {contrib:+}% です。免除条件が甘すぎないか確認を検討してください。"
+        else:
+            eval_badge = "➡️ 中立傾向"
+            advice = f"勝率寄与 {contrib:+}% で中立的です（配点±0）。"
+    elif f_role == "ATTR":
+        if contrib >= 5.0:
+            eval_badge = "📈 優位傾向"
+            advice = f"参考属性として勝率寄与 +{contrib}% の優位傾向があります（配点なし）。"
+        elif contrib <= -5.0:
+            eval_badge = "📉 劣後傾向"
+            advice = f"参考属性として勝率寄与 {contrib:+}% の劣後傾向があります（配点なし・フィルター検討余地あり）。"
+        else:
+            eval_badge = "➡️ 中立傾向"
+            advice = f"勝率寄与 {contrib:+}% で中立的な属性帯です（配点なし）。"
+    else:
+        eval_badge = "🆕 未登録(要分類)"
+        advice = f"カタログ未登録のfactor_key（勝率寄与 {contrib:+}%）を自動検出しました。app.py側のカタログ登録を推奨します。"
+
+    return {
+        "key": f_key, "name": f_name, "role": f_role, "points": f_points,
+        "count": act_count, "activeWinRate": act_rate, "inactiveWinRate": inact_rate,
+        "contribution": contrib, "evaluation": eval_badge, "actionAdvice": advice
+    }
+
+
+def build_tracker_block(valid_pool, target_factors_list):
+    trades_with_t5 = [t for t in valid_pool if "return_T5" in t]
+    base_win_rate = round(len([t for t in trades_with_t5 if float(t["return_T5"]) > 0]) / len(trades_with_t5) * 100, 1) if trades_with_t5 else 50.0
+
+    known_keys = set()
+    all_factor_rows = []
+    for f_key, f_name, f_role, f_points in target_factors_list:
+        known_keys.add(f_key)
+        all_factor_rows.append(
+            evaluate_factor_stats(f_key, f_name, f_role, f_points, trades_with_t5, base_win_rate)
+        )
+
+    # カタログ未登録の factor_keys を履歴から自動検出して網羅する
+    unregistered_keys = sorted({
+        k
+        for t in trades_with_t5
+        for k in (t.get("factor_keys") or [])
+        if k and k not in known_keys
+    })
+    for u_key in unregistered_keys:
+        all_factor_rows.append(
+            evaluate_factor_stats(u_key, f"{u_key}（自動検出）", "UNREGISTERED", "?", trades_with_t5, base_win_rate)
+        )
+
+    scored_factor_rows = [r for r in all_factor_rows if r["role"] in ("BONUS", "PENALTY")]
+
+    return {
+        "regimes": {
+            "ALL": {
+                "label": "🌐 全地合い通算",
+                "T5": build_score_table(valid_pool, "return_T5"),
+                "T10": build_score_table(valid_pool, "return_T10")
+            },
+            "BUY_AGGRESSIVE": {
+                "label": "🟢 買い向かい時",
+                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "BUY_AGGRESSIVE"], "return_T5"),
+                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "BUY_AGGRESSIVE"], "return_T10")
+            },
+            "SELECTIVE": {
+                "label": "🟡 選別時",
+                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "SELECTIVE"], "return_T5"),
+                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "SELECTIVE"], "return_T10")
+            },
+            "DIVERGENT": {
+                "label": "⚡ 局地戦",
+                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "DIVERGENT"], "return_T5"),
+                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "DIVERGENT"], "return_T10")
+            },
+            "RISK_OFF": {
+                "label": "🛑 買い控え時",
+                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "RISK_OFF"], "return_T5"),
+                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "RISK_OFF"], "return_T10")
+            }
+        },
+        "factors": scored_factor_rows,
+        "allFactors": all_factor_rows
+    }
+
+
+common_attr_factors = [
+    ("ATR低(<1.5%)", "ボラ帯: ATR低(<1.5%)", "ATTR", "±0"),
+    ("ATR中(1.5-4.0%)", "ボラ帯: ATR中(1.5-4.0%)", "ATTR", "±0"),
+    ("ATR高(>4.0%)", "ボラ帯: ATR高(>4.0%)", "ATTR", "±0"),
+    ("代金1億未満", "売買代金: 1億円未満", "ATTR", "±0"),
+    ("代金1-5億", "売買代金: 1〜5億円", "ATTR", "±0"),
+    ("代金5-30億", "売買代金: 5〜30億円", "ATTR", "±0"),
+    ("代金30億以上", "売買代金: 30億円以上", "ATTR", "±0"),
+]
+
+buy_target_factors = [
+    ("週足上昇同調", "週足上昇同調(13週線上向き)", "BONUS", "+1"),
+    ("市場リーダーRS上位", "市場リーダー株(RS上位)", "BONUS", "+1"),
+    ("上値真空地帯", "上値真空地帯(頭上出来高<25%)", "BONUS", "+1"),
+    ("特級踏み上げ", "特級ショートスクイーズ", "BONUS", "+2"),
+    ("通常踏み上げ", "ショートスクイーズ初動", "BONUS", "+1"),
+    ("アク抜け完了", "アク抜け完了(買残減少)", "BONUS", "+1"),
+    ("機関アキュムレーション", "機関アキュムレーション", "BONUS", "+1"),
+    ("陽線出来高急増", "陽線で出来高急増(1.5倍)", "BONUS", "+1"),
+    ("長期線加速", "長期線トレンド加速", "BONUS", "+1"),
+    ("支持線極近", "支持線極近(1.0%実体反発)", "BONUS", "+1"),
+    ("大陽線反発", "大陽線反発(実体3%以上)", "BONUS", "+1"),
+    ("RSIゾーン反発", "RSIゾーン反発", "BONUS", "+1"),
+    ("RSIダブルボトム", "RSIダブルボトム", "BONUS", "+1"),
+    ("RSIダイバージェンス", "強気ダイバージェンス", "BONUS", "+1"),
+    ("Pre本発射", "Preからの本発射", "BONUS", "+1"),
+    ("決算直前", "決算発表直前(4日以内)", "PENALTY", "-5"),
+    ("権利落ち直前", "権利落ち直前(3日以内)", "PENALTY", "-5"),
+    ("信用裏付シコリ", "信用裏付シコリ壁(VAP×買残)", "PENALTY", "-1"),
+    ("ナンピン地獄", "ナンピン地獄(調整時買残急増)", "PENALTY", "-1"),
+    ("シコり玉過多", "東証買残シコり玉(3日分以上)", "PENALTY", "-1"),
+    ("RSI過熱警戒", "RSI過熱警戒", "PENALTY", "-1"),
+    ("流動性極低", "流動性極低(売買代金2000万未満)", "PENALTY", "-1"),
+    ("出来高枯渇", "出来高枯渇(中央値0.5倍以下)", "PENALTY", "-1"),
+    ("陰線出来高急増", "陰線で出来高急増(1.5倍)", "PENALTY", "-1"),
+    ("上髭超過", "上髭超過(40%以上)", "PENALTY", "-1"),
+    ("飛びすぎ警戒", "短期的な飛びすぎ警戒(乖離+5%以上)", "PENALTY", "-1"),
+    ("反発実体極小", "反発実体極小(BUY1/4)", "PENALTY", "-1"),
+    ("反発実体小", "反発実体小(BUY3)", "PENALTY", "-1"),
+    ("シコり消化", "出来高急増シコり消化(減点免除)", "EXEMPT", "±0"),
+    ("頭上シコリ注意", "頭上シコリ注意(買残軽微・参考)", "ATTR", "±0"),
+] + common_attr_factors
+
+sell_target_factors = [
+    ("週足下降同調", "週足下降同調(13週線下向き)", "BONUS", "+1"),
+    ("頭上シコリ天井", "頭上シコリ天井(戻り壁)", "BONUS", "+1"),
+    ("大陰線・上髭天井", "大陰線/上髭天井反落", "BONUS", "+1"),
+    ("市場劣後RS下位", "市場劣後株(RS下位25%)", "BONUS", "+1"),
+    ("RSI天井反落", "RSI天井圏反落", "BONUS", "+1"),
+    ("買長投げ連鎖", "買長＆シコり投げ連鎖", "BONUS", "+1"),
+    ("陰線出来高急増", "陰線で出来高急増(1.5倍)", "BONUS", "+1"),
+    ("抵抗線極近", "抵抗線極近の戻り売り", "BONUS", "+1"),
+    ("Pre本発射", "Preからの本発射", "BONUS", "+1"),
+    ("地合い逆行安", "地合い逆行安", "BONUS", "+1"),
+    ("決算直前", "決算発表直前(4日以内)", "PENALTY", "-5"),
+    ("空売り買戻圧力", "下値空売り買戻圧力(踏み上げ警戒)", "PENALTY", "-1"),
+    ("流動性極低", "流動性極低(売買代金2000万未満)", "PENALTY", "-1"),
+    ("出来高枯渇", "出来高枯渇(中央値0.5倍以下)", "PENALTY", "-1"),
+] + common_attr_factors
+
+
+def build_tracker_summary(trades):
+    valid_buy = [t for t in trades if t.get("entryStatus") == "ENTERED" and t.get("direction", "BUY") == "BUY"]
+    valid_sell = [t for t in trades if t.get("entryStatus") == "ENTERED" and t.get("direction") == "SELL"]
+    summary = build_tracker_block(valid_buy, buy_target_factors)
+    summary["sell"] = build_tracker_block(valid_sell, sell_target_factors)
+    return valid_buy, valid_sell, summary
+
+
+if "--recalc-tracker" in sys.argv:
+    if os.path.exists(shadow_trades_json_path):
+        with open(shadow_trades_json_path, "r", encoding="utf-8") as f:
+            existing_trades = json.load(f)
+        valid_buy_trades, valid_sell_trades, tracker_summary = build_tracker_summary(existing_trades)
+        safe_json_dump(tracker_summary, tracker_summary_json_path, ensure_ascii=False, indent=2)
+        print(f" -> tracker_summary.json をオフライン再計算しました: 買い {len(valid_buy_trades)} 件 / 売り {len(valid_sell_trades)} 件")
+    else:
+        print(f"⚠️ {shadow_trades_json_path} が存在しないため再計算をスキップしました。")
+    sys.exit(0)
 
 
 # --- 前回更新日時の確認（同日再実行時の連続日数二重カウント防止用） ---
@@ -1995,261 +2266,7 @@ for item in results_list:
 updated_trades = updated_trades[-10000:]
 safe_json_dump(updated_trades, shadow_trades_json_path, ensure_ascii=False, separators=(',', ':'))
 
-
-def build_score_table(trades_pool, return_key):
-    scores_def = [10, 9, 8, 7, 6, 5]
-    table_rows = []
-
-    for sc in scores_def:
-        if sc == 5:
-            matched = [t for t in trades_pool if t.get("score", 5) <= 5 and return_key in t]
-            label = "★5以下"
-        else:
-            matched = [t for t in trades_pool if t.get("score") == sc and return_key in t]
-            label = f"★{sc}"
-
-        count = len(matched)
-        if count == 0:
-            table_rows.append({
-                "score": sc, "label": label, "count": 0, "winRate": 0.0,
-                "avgGain": 0.0, "avgLoss": 0.0, "profitFactor": 0.0, "expectedValue": 0.0
-            })
-            continue
-
-        returns = [float(t[return_key]) for t in matched]
-        wins = [r for r in returns if r > 0]
-        losses = [r for r in returns if r <= 0]
-
-        win_rate = round((len(wins) / count) * 100, 1)
-        avg_gain = round(float(pd.Series(wins).mean()), 1) if wins else 0.0
-        avg_loss = round(float(pd.Series(losses).mean()), 1) if losses else 0.0
-
-        if abs(avg_loss) > 0:
-            pf = round(avg_gain / abs(avg_loss), 2)
-        else:
-            pf = 99.0 if avg_gain > 0 else 0.0
-
-        expected_val = round(float(pd.Series(returns).mean()), 1)
-
-        table_rows.append({
-            "score": sc, "label": label, "count": count, "winRate": win_rate,
-            "avgGain": avg_gain, "avgLoss": avg_loss, "profitFactor": pf, "expectedValue": expected_val
-        })
-    return table_rows
-
-
-MIN_FACTOR_SAMPLE_COUNT = 10
-
-
-def evaluate_factor_stats(f_key, f_name, f_role, f_points, trades_with_t5, base_win_rate):
-    active_pool = [t for t in trades_with_t5 if f_key in t.get("factor_keys", [])]
-    inactive_pool = [t for t in trades_with_t5 if f_key not in t.get("factor_keys", [])]
-
-    act_count = len(active_pool)
-    if act_count == 0:
-        return {
-            "key": f_key, "name": f_name, "role": f_role, "points": f_points,
-            "count": 0, "activeWinRate": 0.0, "inactiveWinRate": base_win_rate,
-            "contribution": 0.0, "evaluation": "－ 蓄積中",
-            "actionAdvice": f"現在データを蓄積中です（0/{MIN_FACTOR_SAMPLE_COUNT}件・サンプル不足）。"
-        }
-
-    act_wins = len([t for t in active_pool if float(t["return_T5"]) > 0])
-    act_rate = round((act_wins / act_count) * 100, 1)
-
-    inact_wins = len([t for t in inactive_pool if float(t["return_T5"]) > 0])
-    inact_rate = round((inact_wins / len(inactive_pool)) * 100, 1) if inactive_pool else base_win_rate
-
-    contrib = round(act_rate - inact_rate, 1)
-
-    if act_count < MIN_FACTOR_SAMPLE_COUNT:
-        eval_badge = "🆕 未登録(蓄積中)" if f_role == "UNREGISTERED" else "－ 蓄積中"
-        advice = (
-            f"カタログ未登録のfactor_keyです（{act_count}/{MIN_FACTOR_SAMPLE_COUNT}件・参考寄与 {contrib:+}%）。"
-            if f_role == "UNREGISTERED"
-            else f"現在データを蓄積中です（{act_count}/{MIN_FACTOR_SAMPLE_COUNT}件・参考寄与 {contrib:+}%）。"
-        )
-    elif f_role == "BONUS":
-        if contrib >= 15.0:
-            eval_badge = "◎ 極めて優秀"
-            advice = f"加点ルールとして勝率寄与 +{contrib}% と極めて強力です。現在の配点を維持、または増点を推奨します。"
-        elif contrib >= 5.0:
-            eval_badge = "◯ 有効"
-            advice = f"加点ルールとして勝率寄与 +{contrib}% で良好です。現状維持を推奨します。"
-        elif contrib >= -5.0:
-            eval_badge = "△ 寄与小"
-            advice = f"加点ルールですが勝率寄与 {contrib:+}% で中立です。条件の厳格化や参考指標化を検討してください。"
-        else:
-            eval_badge = "✕ 要見直し"
-            advice = f"加点ルールですが勝率寄与 {contrib:+}% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
-    elif f_role == "PENALTY":
-        if contrib <= -15.0:
-            eval_badge = "◎ 減点極めて有効"
-            advice = f"減点ルールとして勝率寄与 {contrib:+}% の銘柄を的確に抑止できています。現状維持を推奨します。"
-        elif contrib <= -5.0:
-            eval_badge = "◯ 減点有効"
-            advice = f"減点ルールとして勝率寄与 {contrib:+}% で想定通り機能しています。現状維持を推奨します。"
-        elif contrib < 5.0:
-            eval_badge = "△ 寄与小"
-            advice = f"減点ルールですが勝率寄与 {contrib:+}% で中立です。条件の厳格化や廃止を検討してください。"
-        else:
-            eval_badge = "✕ 要見直し"
-            advice = f"減点ルールですが勝率寄与 +{contrib}% と非点灯を上回っています（過剰減点）。減点条件の緩和または廃止を推奨します。"
-    elif f_role == "EXEMPT":
-        if contrib >= 5.0:
-            eval_badge = "📈 優位傾向"
-            advice = f"減点免除ルールが機能し勝率寄与 +{contrib}% です（配点±0）。"
-        elif contrib <= -5.0:
-            eval_badge = "📉 劣後傾向"
-            advice = f"減点免除対象ですが勝率寄与 {contrib:+}% です。免除条件が甘すぎないか確認を検討してください。"
-        else:
-            eval_badge = "➡️ 中立傾向"
-            advice = f"勝率寄与 {contrib:+}% で中立的です（配点±0）。"
-    elif f_role == "ATTR":
-        if contrib >= 5.0:
-            eval_badge = "📈 優位傾向"
-            advice = f"参考属性として勝率寄与 +{contrib}% の優位傾向があります（配点なし）。"
-        elif contrib <= -5.0:
-            eval_badge = "📉 劣後傾向"
-            advice = f"参考属性として勝率寄与 {contrib:+}% の劣後傾向があります（配点なし・フィルター検討余地あり）。"
-        else:
-            eval_badge = "➡️ 中立傾向"
-            advice = f"勝率寄与 {contrib:+}% で中立的な属性帯です（配点なし）。"
-    else:
-        eval_badge = "🆕 未登録(要分類)"
-        advice = f"カタログ未登録のfactor_key（勝率寄与 {contrib:+}%）を自動検出しました。app.py側のカタログ登録を推奨します。"
-
-    return {
-        "key": f_key, "name": f_name, "role": f_role, "points": f_points,
-        "count": act_count, "activeWinRate": act_rate, "inactiveWinRate": inact_rate,
-        "contribution": contrib, "evaluation": eval_badge, "actionAdvice": advice
-    }
-
-
-def build_tracker_block(valid_pool, target_factors_list):
-    trades_with_t5 = [t for t in valid_pool if "return_T5" in t]
-    base_win_rate = round(len([t for t in trades_with_t5 if float(t["return_T5"]) > 0]) / len(trades_with_t5) * 100, 1) if trades_with_t5 else 50.0
-
-    known_keys = set()
-    all_factor_rows = []
-    for f_key, f_name, f_role, f_points in target_factors_list:
-        known_keys.add(f_key)
-        all_factor_rows.append(
-            evaluate_factor_stats(f_key, f_name, f_role, f_points, trades_with_t5, base_win_rate)
-        )
-
-    # カタログ未登録の factor_keys を履歴から自動検出して網羅する
-    unregistered_keys = sorted({
-        k
-        for t in trades_with_t5
-        for k in (t.get("factor_keys") or [])
-        if k and k not in known_keys
-    })
-    for u_key in unregistered_keys:
-        all_factor_rows.append(
-            evaluate_factor_stats(u_key, f"{u_key}（自動検出）", "UNREGISTERED", "?", trades_with_t5, base_win_rate)
-        )
-
-    scored_factor_rows = [r for r in all_factor_rows if r["role"] in ("BONUS", "PENALTY")]
-
-    return {
-        "regimes": {
-            "ALL": {
-                "label": "🌐 全地合い通算",
-                "T5": build_score_table(valid_pool, "return_T5"),
-                "T10": build_score_table(valid_pool, "return_T10")
-            },
-            "BUY_AGGRESSIVE": {
-                "label": "🟢 買い向かい時",
-                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "BUY_AGGRESSIVE"], "return_T5"),
-                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "BUY_AGGRESSIVE"], "return_T10")
-            },
-            "SELECTIVE": {
-                "label": "🟡 選別時",
-                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "SELECTIVE"], "return_T5"),
-                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "SELECTIVE"], "return_T10")
-            },
-            "DIVERGENT": {
-                "label": "⚡ 局地戦",
-                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "DIVERGENT"], "return_T5"),
-                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "DIVERGENT"], "return_T10")
-            },
-            "RISK_OFF": {
-                "label": "🛑 買い控え時",
-                "T5": build_score_table([t for t in valid_pool if t.get("regime") == "RISK_OFF"], "return_T5"),
-                "T10": build_score_table([t for t in valid_pool if t.get("regime") == "RISK_OFF"], "return_T10")
-            }
-        },
-        "factors": scored_factor_rows,
-        "allFactors": all_factor_rows
-    }
-
-
-valid_buy_trades = [t for t in updated_trades if t.get("entryStatus") == "ENTERED" and t.get("direction", "BUY") == "BUY"]
-valid_sell_trades = [t for t in updated_trades if t.get("entryStatus") == "ENTERED" and t.get("direction") == "SELL"]
-
-common_attr_factors = [
-    ("ATR低(<1.5%)", "ボラ帯: ATR低(<1.5%)", "ATTR", "±0"),
-    ("ATR中(1.5-4.0%)", "ボラ帯: ATR中(1.5-4.0%)", "ATTR", "±0"),
-    ("ATR高(>4.0%)", "ボラ帯: ATR高(>4.0%)", "ATTR", "±0"),
-    ("代金1億未満", "売買代金: 1億円未満", "ATTR", "±0"),
-    ("代金1-5億", "売買代金: 1〜5億円", "ATTR", "±0"),
-    ("代金5-30億", "売買代金: 5〜30億円", "ATTR", "±0"),
-    ("代金30億以上", "売買代金: 30億円以上", "ATTR", "±0"),
-]
-
-buy_target_factors = [
-    ("週足上昇同調", "週足上昇同調(13週線上向き)", "BONUS", "+1"),
-    ("市場リーダーRS上位", "市場リーダー株(RS上位)", "BONUS", "+1"),
-    ("上値真空地帯", "上値真空地帯(頭上出来高<25%)", "BONUS", "+1"),
-    ("特級踏み上げ", "特級ショートスクイーズ", "BONUS", "+2"),
-    ("通常踏み上げ", "ショートスクイーズ初動", "BONUS", "+1"),
-    ("アク抜け完了", "アク抜け完了(買残減少)", "BONUS", "+1"),
-    ("機関アキュムレーション", "機関アキュムレーション", "BONUS", "+1"),
-    ("陽線出来高急増", "陽線で出来高急増(1.5倍)", "BONUS", "+1"),
-    ("長期線加速", "長期線トレンド加速", "BONUS", "+1"),
-    ("支持線極近", "支持線極近(1.0%実体反発)", "BONUS", "+1"),
-    ("大陽線反発", "大陽線反発(実体3%以上)", "BONUS", "+1"),
-    ("RSIゾーン反発", "RSIゾーン反発", "BONUS", "+1"),
-    ("RSIダブルボトム", "RSIダブルボトム", "BONUS", "+1"),
-    ("RSIダイバージェンス", "強気ダイバージェンス", "BONUS", "+1"),
-    ("Pre本発射", "Preからの本発射", "BONUS", "+1"),
-    ("決算直前", "決算発表直前(4日以内)", "PENALTY", "-5"),
-    ("権利落ち直前", "権利落ち直前(3日以内)", "PENALTY", "-5"),
-    ("信用裏付シコリ", "信用裏付シコリ壁(VAP×買残)", "PENALTY", "-1"),
-    ("ナンピン地獄", "ナンピン地獄(調整時買残急増)", "PENALTY", "-1"),
-    ("シコり玉過多", "東証買残シコり玉(3日分以上)", "PENALTY", "-1"),
-    ("RSI過熱警戒", "RSI過熱警戒", "PENALTY", "-1"),
-    ("流動性極低", "流動性極低(売買代金2000万未満)", "PENALTY", "-1"),
-    ("出来高枯渇", "出来高枯渇(中央値0.5倍以下)", "PENALTY", "-1"),
-    ("陰線出来高急増", "陰線で出来高急増(1.5倍)", "PENALTY", "-1"),
-    ("上髭超過", "上髭超過(40%以上)", "PENALTY", "-1"),
-    ("飛びすぎ警戒", "短期的な飛びすぎ警戒(乖離+5%以上)", "PENALTY", "-1"),
-    ("反発実体極小", "反発実体極小(BUY1/4)", "PENALTY", "-1"),
-    ("反発実体小", "反発実体小(BUY3)", "PENALTY", "-1"),
-    ("シコり消化", "出来高急増シコり消化(減点免除)", "EXEMPT", "±0"),
-    ("頭上シコリ注意", "頭上シコリ注意(買残軽微・参考)", "ATTR", "±0"),
-] + common_attr_factors
-
-sell_target_factors = [
-    ("週足下降同調", "週足下降同調(13週線下向き)", "BONUS", "+1"),
-    ("頭上シコリ天井", "頭上シコリ天井(戻り壁)", "BONUS", "+1"),
-    ("大陰線・上髭天井", "大陰線/上髭天井反落", "BONUS", "+1"),
-    ("市場劣後RS下位", "市場劣後株(RS下位25%)", "BONUS", "+1"),
-    ("RSI天井反落", "RSI天井圏反落", "BONUS", "+1"),
-    ("買長投げ連鎖", "買長＆シコり投げ連鎖", "BONUS", "+1"),
-    ("陰線出来高急増", "陰線で出来高急増(1.5倍)", "BONUS", "+1"),
-    ("抵抗線極近", "抵抗線極近の戻り売り", "BONUS", "+1"),
-    ("Pre本発射", "Preからの本発射", "BONUS", "+1"),
-    ("地合い逆行安", "地合い逆行安", "BONUS", "+1"),
-    ("決算直前", "決算発表直前(4日以内)", "PENALTY", "-5"),
-    ("空売り買戻圧力", "下値空売り買戻圧力(踏み上げ警戒)", "PENALTY", "-1"),
-    ("流動性極低", "流動性極低(売買代金2000万未満)", "PENALTY", "-1"),
-    ("出来高枯渇", "出来高枯渇(中央値0.5倍以下)", "PENALTY", "-1"),
-] + common_attr_factors
-
-tracker_summary = build_tracker_block(valid_buy_trades, buy_target_factors)
-tracker_summary["sell"] = build_tracker_block(valid_sell_trades, sell_target_factors)
+valid_buy_trades, valid_sell_trades, tracker_summary = build_tracker_summary(updated_trades)
 
 safe_json_dump(tracker_summary, tracker_summary_json_path, ensure_ascii=False, indent=2)
 print(f" -> スクリーナー実績追跡完了: 買い {len(valid_buy_trades)} 件 / 売り {len(valid_sell_trades)} 件を評価")
