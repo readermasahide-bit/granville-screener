@@ -818,18 +818,6 @@
       "actionAdvice": "加点ルールですが勝率寄与 -1.8% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
-      "key": "地合い強気",
-      "name": "地合い強気(逆行高)",
-      "role": "BONUS",
-      "points": "+1",
-      "count": 316,
-      "activeWinRate": 29.1,
-      "inactiveWinRate": 63.1,
-      "contribution": -34.0,
-      "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -34.0% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
-    },
-    {
       "key": "決算直前",
       "name": "決算発表直前(4日以内)",
       "role": "PENALTY",
@@ -1168,18 +1156,6 @@
       "actionAdvice": "加点ルールですが勝率寄与 -1.8% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
-      "key": "地合い強気",
-      "name": "地合い強気(逆行高)",
-      "role": "BONUS",
-      "points": "+1",
-      "count": 316,
-      "activeWinRate": 29.1,
-      "inactiveWinRate": 63.1,
-      "contribution": -34.0,
-      "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -34.0% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
-    },
-    {
       "key": "決算直前",
       "name": "決算発表直前(4日以内)",
       "role": "PENALTY",
@@ -1442,6 +1418,18 @@
       "contribution": 25.7,
       "evaluation": "📈 優位傾向",
       "actionAdvice": "参考属性として勝率寄与 +25.7% の優位傾向があります（配点なし）。"
+    },
+    {
+      "key": "地合い強気",
+      "name": "地合い強気（自動検出）",
+      "role": "UNREGISTERED",
+      "points": "?",
+      "count": 316,
+      "activeWinRate": 29.1,
+      "inactiveWinRate": 63.1,
+      "contribution": -34.0,
+      "evaluation": "🆕 未登録(要分類)",
+      "actionAdvice": "カタログ未登録のfactor_key（勝率寄与 -34.0%）を自動検出しました。app.py側のカタログ登録を推奨します。"
     },
     {
       "key": "追い風業種",
