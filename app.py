@@ -1458,25 +1458,6 @@ for ticker, df_stock in bulk_data.items():
 
 print(f" -> 判定完了: 買い銘柄検知 {buy_count_debug} 件 / 売り銘柄検知 {sell_count_debug} 件 (総検出: {len(results_list)} 件)")
 
-for item in results_list:
-    is_strong_relative = False
-    if all_market_median <= -0.5:
-        is_strong_relative = item["changeRate"] >= (all_market_median + 1.5)
-
-    if is_strong_relative:
-        for sys_key in ["short", "mid"]:
-            sys_data = item[sys_key]
-            if sys_data["category"].startswith("BUY"):
-                new_score = min(10, sys_data["score"] + 1)
-                sys_data["score"] = new_score
-                sys_data["stars"] = make_stars(new_score)
-                if "score_reasons" not in sys_data or sys_data["score_reasons"] is None:
-                    sys_data["score_reasons"] = []
-                sys_data["score_reasons"].append("🛡️ 地合い強気(逆行高): +1")
-                if "factor_keys" not in sys_data or sys_data["factor_keys"] is None:
-                    sys_data["factor_keys"] = []
-                sys_data["factor_keys"].append("地合い強気")
-
 if all_market_median >= 0.4:
     for item in results_list:
         if item["changeRate"] <= (all_market_median - 1.5):
@@ -2233,7 +2214,6 @@ buy_target_factors = [
     ("RSIダブルボトム", "RSIダブルボトム", "BONUS", "+1"),
     ("RSIダイバージェンス", "強気ダイバージェンス", "BONUS", "+1"),
     ("Pre本発射", "Preからの本発射", "BONUS", "+1"),
-    ("地合い強気", "地合い強気(逆行高)", "BONUS", "+1"),
     ("決算直前", "決算発表直前(4日以内)", "PENALTY", "-5"),
     ("権利落ち直前", "権利落ち直前(3日以内)", "PENALTY", "-5"),
     ("信用裏付シコリ", "信用裏付シコリ壁(VAP×買残)", "PENALTY", "-1"),
