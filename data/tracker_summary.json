@@ -46,7 +46,7 @@
         {
           "score": 6,
           "label": "★6",
-          "count": 995,
+          "count": 996,
           "winRate": 58.9,
           "avgGain": 7.4,
           "avgLoss": -3.7,
@@ -56,8 +56,8 @@
         {
           "score": 5,
           "label": "★5以下",
-          "count": 2671,
-          "winRate": 56.3,
+          "count": 2672,
+          "winRate": 56.2,
           "avgGain": 5.6,
           "avgLoss": -3.1,
           "profitFactor": 1.81,
@@ -118,8 +118,8 @@
         {
           "score": 5,
           "label": "★5以下",
-          "count": 1169,
-          "winRate": 64.8,
+          "count": 1170,
+          "winRate": 64.9,
           "avgGain": 6.6,
           "avgLoss": -3.5,
           "profitFactor": 1.89,
@@ -300,8 +300,8 @@
         {
           "score": 6,
           "label": "★6",
-          "count": 288,
-          "winRate": 48.3,
+          "count": 289,
+          "winRate": 48.4,
           "avgGain": 4.6,
           "avgLoss": -3.2,
           "profitFactor": 1.44,
@@ -310,7 +310,7 @@
         {
           "score": 5,
           "label": "★5以下",
-          "count": 1055,
+          "count": 1056,
           "winRate": 48.3,
           "avgGain": 4.0,
           "avgLoss": -2.8,
@@ -372,11 +372,11 @@
         {
           "score": 5,
           "label": "★5以下",
-          "count": 325,
-          "winRate": 52.6,
-          "avgGain": 5.1,
+          "count": 326,
+          "winRate": 52.8,
+          "avgGain": 5.0,
           "avgLoss": -2.9,
-          "profitFactor": 1.76,
+          "profitFactor": 1.72,
           "expectedValue": 1.3
         }
       ]
@@ -716,22 +716,22 @@
       "points": "+1",
       "count": 96,
       "activeWinRate": 50.0,
-      "inactiveWinRate": 57.7,
-      "contribution": -7.7,
+      "inactiveWinRate": 57.6,
+      "contribution": -7.6,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -7.7% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "加点ルールですが勝率寄与 -7.6% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "陽線出来高急増",
       "name": "陽線で出来高急増(1.5倍)",
       "role": "BONUS",
       "points": "+1",
-      "count": 275,
-      "activeWinRate": 48.0,
+      "count": 276,
+      "activeWinRate": 48.2,
       "inactiveWinRate": 58.1,
-      "contribution": -10.1,
+      "contribution": -9.9,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -10.1% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "加点ルールですが勝率寄与 -9.9% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "長期線加速",
@@ -786,12 +786,12 @@
       "name": "RSIダブルボトム",
       "role": "BONUS",
       "points": "+1",
-      "count": 94,
-      "activeWinRate": 35.1,
+      "count": 95,
+      "activeWinRate": 35.8,
       "inactiveWinRate": 58.0,
-      "contribution": -22.9,
+      "contribution": -22.2,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -22.9% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "加点ルールですが勝率寄与 -22.2% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "RSIダイバージェンス",
@@ -846,12 +846,12 @@
       "name": "信用裏付シコリ壁(VAP×買残)",
       "role": "PENALTY",
       "points": "-1",
-      "count": 49,
-      "activeWinRate": 65.3,
+      "count": 50,
+      "activeWinRate": 64.0,
       "inactiveWinRate": 57.4,
-      "contribution": 7.9,
+      "contribution": 6.6,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "減点ルールですが勝率寄与 +7.9% と非点灯を上回っています（過剰減点）。減点条件の緩和または廃止を推奨します。"
+      "actionAdvice": "減点ルールですが勝率寄与 +6.6% と非点灯を上回っています（過剰減点）。減点条件の緩和または廃止を推奨します。"
     },
     {
       "key": "ナンピン地獄",
@@ -870,7 +870,7 @@
       "name": "東証買残シコり玉(3日分以上)",
       "role": "PENALTY",
       "points": "-1",
-      "count": 1809,
+      "count": 1810,
       "activeWinRate": 58.0,
       "inactiveWinRate": 57.2,
       "contribution": 0.8,
@@ -894,7 +894,7 @@
       "name": "流動性極低(売買代金2000万未満)",
       "role": "PENALTY",
       "points": "-1",
-      "count": 1044,
+      "count": 1046,
       "activeWinRate": 52.2,
       "inactiveWinRate": 59.1,
       "contribution": -6.9,
@@ -1054,22 +1054,22 @@
       "points": "+1",
       "count": 96,
       "activeWinRate": 50.0,
-      "inactiveWinRate": 57.7,
-      "contribution": -7.7,
+      "inactiveWinRate": 57.6,
+      "contribution": -7.6,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -7.7% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "加点ルールですが勝率寄与 -7.6% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "陽線出来高急増",
       "name": "陽線で出来高急増(1.5倍)",
       "role": "BONUS",
       "points": "+1",
-      "count": 275,
-      "activeWinRate": 48.0,
+      "count": 276,
+      "activeWinRate": 48.2,
       "inactiveWinRate": 58.1,
-      "contribution": -10.1,
+      "contribution": -9.9,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -10.1% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "加点ルールですが勝率寄与 -9.9% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "長期線加速",
@@ -1124,12 +1124,12 @@
       "name": "RSIダブルボトム",
       "role": "BONUS",
       "points": "+1",
-      "count": 94,
-      "activeWinRate": 35.1,
+      "count": 95,
+      "activeWinRate": 35.8,
       "inactiveWinRate": 58.0,
-      "contribution": -22.9,
+      "contribution": -22.2,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -22.9% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
+      "actionAdvice": "加点ルールですが勝率寄与 -22.2% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
     },
     {
       "key": "RSIダイバージェンス",
@@ -1184,12 +1184,12 @@
       "name": "信用裏付シコリ壁(VAP×買残)",
       "role": "PENALTY",
       "points": "-1",
-      "count": 49,
-      "activeWinRate": 65.3,
+      "count": 50,
+      "activeWinRate": 64.0,
       "inactiveWinRate": 57.4,
-      "contribution": 7.9,
+      "contribution": 6.6,
       "evaluation": "✕ 要見直し",
-      "actionAdvice": "減点ルールですが勝率寄与 +7.9% と非点灯を上回っています（過剰減点）。減点条件の緩和または廃止を推奨します。"
+      "actionAdvice": "減点ルールですが勝率寄与 +6.6% と非点灯を上回っています（過剰減点）。減点条件の緩和または廃止を推奨します。"
     },
     {
       "key": "ナンピン地獄",
@@ -1208,7 +1208,7 @@
       "name": "東証買残シコり玉(3日分以上)",
       "role": "PENALTY",
       "points": "-1",
-      "count": 1809,
+      "count": 1810,
       "activeWinRate": 58.0,
       "inactiveWinRate": 57.2,
       "contribution": 0.8,
@@ -1232,7 +1232,7 @@
       "name": "流動性極低(売買代金2000万未満)",
       "role": "PENALTY",
       "points": "-1",
-      "count": 1044,
+      "count": 1046,
       "activeWinRate": 52.2,
       "inactiveWinRate": 59.1,
       "contribution": -6.9,
@@ -1316,36 +1316,36 @@
       "name": "出来高急増シコり消化(減点免除)",
       "role": "EXEMPT",
       "points": "±0",
-      "count": 86,
-      "activeWinRate": 43.0,
+      "count": 87,
+      "activeWinRate": 43.7,
       "inactiveWinRate": 57.8,
-      "contribution": -14.8,
+      "contribution": -14.1,
       "evaluation": "📉 劣後傾向",
-      "actionAdvice": "減点免除対象ですが勝率寄与 -14.8% です。免除条件が甘すぎないか確認を検討してください。"
+      "actionAdvice": "減点免除対象ですが勝率寄与 -14.1% です。免除条件が甘すぎないか確認を検討してください。"
     },
     {
       "key": "頭上シコリ注意",
       "name": "頭上シコリ注意(買残軽微・参考)",
       "role": "ATTR",
       "points": "±0",
-      "count": 519,
-      "activeWinRate": 57.6,
+      "count": 520,
+      "activeWinRate": 57.5,
       "inactiveWinRate": 57.5,
-      "contribution": 0.1,
+      "contribution": 0.0,
       "evaluation": "➡️ 中立傾向",
-      "actionAdvice": "勝率寄与 +0.1% で中立的な属性帯です（配点なし）。"
+      "actionAdvice": "勝率寄与 +0.0% で中立的な属性帯です（配点なし）。"
     },
     {
       "key": "ATR低(<1.5%)",
       "name": "ボラ帯: ATR低(<1.5%)",
       "role": "ATTR",
       "points": "±0",
-      "count": 352,
-      "activeWinRate": 50.3,
+      "count": 353,
+      "activeWinRate": 50.1,
       "inactiveWinRate": 58.1,
-      "contribution": -7.8,
+      "contribution": -8.0,
       "evaluation": "📉 劣後傾向",
-      "actionAdvice": "参考属性として勝率寄与 -7.8% の劣後傾向があります（配点なし・フィルター検討余地あり）。"
+      "actionAdvice": "参考属性として勝率寄与 -8.0% の劣後傾向があります（配点なし・フィルター検討余地あり）。"
     },
     {
       "key": "ATR中(1.5-4.0%)",
@@ -1364,7 +1364,7 @@
       "name": "ボラ帯: ATR高(>4.0%)",
       "role": "ATTR",
       "points": "±0",
-      "count": 2196,
+      "count": 2197,
       "activeWinRate": 69.8,
       "inactiveWinRate": 45.9,
       "contribution": 23.9,
@@ -1376,7 +1376,7 @@
       "name": "売買代金: 1億円未満",
       "role": "ATTR",
       "points": "±0",
-      "count": 1601,
+      "count": 1603,
       "activeWinRate": 62.8,
       "inactiveWinRate": 54.6,
       "contribution": 8.2,
