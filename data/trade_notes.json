@@ -1,5 +1,36 @@
 [
   {
+    "id": "5302_20261210_99422",
+    "code": "5302",
+    "name": "日本カーボン",
+    "inDate": "2026-12-10",
+    "outDate": "2026-12-10",
+    "regimeLabel": "🟡 個別選別 (押し目狙い)",
+    "marginBuy": 0,
+    "marginRatio": 1,
+    "planBuyMax": 5033,
+    "planStopLoss": 4564,
+    "planTarget": 5677,
+    "planShares": "100 株",
+    "buyPrice": 4935,
+    "sellPrice": 5030,
+    "shares": 100,
+    "plAmount": 9500,
+    "plRate": 1.93,
+    "rMultiple": 0.26,
+    "evalEntry": "○",
+    "memoEntry": "手仕舞い時記録",
+    "evalExit": "△",
+    "memoExit": "前日高を帳消しにする下げ+75日線接触しそう",
+    "notesLog": [
+      {
+        "date": "12-10",
+        "text": "想定通りのトレードがそもそもない。1本でなく値幅がスライドして上昇し、最高と最低のそれぞれを常に意識しないといけない。そのためには銘柄が多くて大変やから、そこも補助するようなツールにしないといけない。"
+      }
+    ],
+    "chartSnapshot": []
+  },
+  {
     "id": "1939_20261210_24713",
     "code": "1939",
     "name": "四電工",
