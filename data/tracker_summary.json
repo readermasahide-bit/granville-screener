@@ -674,20 +674,8 @@
       "actionAdvice": "加点ルールですが勝率寄与 +0.5% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
-      "key": "特級踏み上げ",
-      "name": "特級ショートスクイーズ",
-      "role": "BONUS",
-      "points": "+2",
-      "count": 62,
-      "activeWinRate": 45.2,
-      "inactiveWinRate": 56.4,
-      "contribution": -11.2,
-      "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -11.2% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
-    },
-    {
       "key": "通常踏み上げ",
-      "name": "ショートスクイーズ初動",
+      "name": "ショートスクイーズ(厳格版)",
       "role": "BONUS",
       "points": "+1",
       "count": 140,
@@ -1012,20 +1000,8 @@
       "actionAdvice": "加点ルールですが勝率寄与 +0.5% で中立です。条件の厳格化や参考指標化を検討してください。"
     },
     {
-      "key": "特級踏み上げ",
-      "name": "特級ショートスクイーズ",
-      "role": "BONUS",
-      "points": "+2",
-      "count": 62,
-      "activeWinRate": 45.2,
-      "inactiveWinRate": 56.4,
-      "contribution": -11.2,
-      "evaluation": "✕ 要見直し",
-      "actionAdvice": "加点ルールですが勝率寄与 -11.2% と全体平均を下回っています（逆効果）。条件の見直しまたは除外を推奨します。"
-    },
-    {
       "key": "通常踏み上げ",
-      "name": "ショートスクイーズ初動",
+      "name": "ショートスクイーズ(厳格版)",
       "role": "BONUS",
       "points": "+1",
       "count": 140,
