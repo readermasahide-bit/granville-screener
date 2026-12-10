@@ -143,6 +143,7 @@ def build_score_table(trades_pool, return_key):
 
 
 MIN_FACTOR_SAMPLE_COUNT = 10
+RETIRED_FACTOR_KEYS = {"特級踏み上げ"}
 
 
 def evaluate_factor_stats(f_key, f_name, f_role, f_points, trades_with_t5, base_win_rate):
@@ -242,12 +243,12 @@ def build_tracker_block(valid_pool, target_factors_list):
             evaluate_factor_stats(f_key, f_name, f_role, f_points, trades_with_t5, base_win_rate)
         )
 
-    # カタログ未登録の factor_keys を履歴から自動検出して網羅する
+    # カタログ未登録の factor_keys を履歴から自動検出して網羅する（廃止済みキーは除外）
     unregistered_keys = sorted({
         k
         for t in trades_with_t5
         for k in (t.get("factor_keys") or [])
-        if k and k not in known_keys
+        if k and k not in known_keys and k not in RETIRED_FACTOR_KEYS
     })
     for u_key in unregistered_keys:
         all_factor_rows.append(
@@ -303,8 +304,7 @@ buy_target_factors = [
     ("週足上昇同調", "週足上昇同調(13週線上向き)", "BONUS", "+1"),
     ("市場リーダーRS上位", "市場リーダー株(RS上位)", "BONUS", "+1"),
     ("上値真空地帯", "上値真空地帯(頭上出来高<25%)", "BONUS", "+1"),
-    ("特級踏み上げ", "特級ショートスクイーズ", "BONUS", "+2"),
-    ("通常踏み上げ", "ショートスクイーズ初動", "BONUS", "+1"),
+    ("通常踏み上げ", "ショートスクイーズ(厳格版)", "BONUS", "+1"),
     ("アク抜け完了", "アク抜け完了(買残減少)", "BONUS", "+1"),
     ("機関アキュムレーション", "機関アキュムレーション", "BONUS", "+1"),
     ("陽線出来高急増", "陽線で出来高急増(1.5倍)", "BONUS", "+1"),
@@ -1344,19 +1344,29 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 else:
                     score_reasons.append(f"⚠️ 権利落ち跨ぎ注意({ex_date.strftime('%m/%d')} {ex_note}・配当落調整金注意)")
 
-        tse_buy_balance = tse_info.get("buy_balance", 0) if tse_info else 0
-        diff_buy = tse_info.get("diff_buy", 0) if tse_info else 0
-        diff_sell = tse_info.get("diff_sell", 0) if tse_info else 0
-        tse_ratio = tse_info.get("ratio", 999.0) if tse_info else 999.0
-        tse_buy_days = (tse_buy_balance / vol_ma25) if vol_ma25 > 0 else 0
+        tse_buy_balance = safe_float(tse_info.get("buy_balance", 0)) if tse_info else 0.0
+        tse_sell_balance = safe_float(tse_info.get("sell_balance", 0)) if tse_info else 0.0
+        diff_buy = safe_float(tse_info.get("diff_buy", 0)) if tse_info else 0.0
+        diff_sell = safe_float(tse_info.get("diff_sell", 0)) if tse_info else 0.0
+        tse_ratio = safe_float(tse_info.get("ratio", 999.0), 999.0) if tse_info else 999.0
+        if tse_sell_balance <= 0.0 and tse_info and (0.0 < tse_ratio < 999.0) and tse_buy_balance > 0.0:
+            tse_sell_balance = tse_buy_balance / tse_ratio
+        tse_buy_days = (tse_buy_balance / vol_ma25) if vol_ma25 > 0 else 0.0
+        tse_sell_days = (tse_sell_balance / vol_ma25) if vol_ma25 > 0 else 0.0
 
         is_multi_day_buy_decrease = False
         is_multi_day_sell_increase = False
         if tse_ticker_hist and len(tse_ticker_hist) >= 2:
-            recent_diff_buys = [h.get("diff_buy", 0) for h in tse_ticker_hist[:3]]
-            recent_diff_sells = [h.get("diff_sell", 0) for h in tse_ticker_hist[:3]]
+            recent_diff_buys = [safe_float(h.get("diff_buy", 0)) for h in tse_ticker_hist[:3]]
+            recent_diff_sells = [safe_float(h.get("diff_sell", 0)) for h in tse_ticker_hist[:3]]
             is_multi_day_buy_decrease = any(d != 0 for d in recent_diff_buys) and all(d < 0 for d in recent_diff_buys if d != 0)
-            is_multi_day_sell_increase = any(d != 0 for d in recent_diff_sells) and all(d > 0 for d in recent_diff_sells if d != 0)
+            is_multi_day_sell_increase = (
+                vol_ma25 > 0
+                and len(recent_diff_sells) >= 2
+                and recent_diff_sells[0] > 0
+                and recent_diff_sells[1] > 0
+                and (recent_diff_sells[0] + recent_diff_sells[1]) >= (vol_ma25 * 0.03)
+            )
 
         m_info = margin_balance_dict.get(ticker, {'ratio': 1.0, 'buy_balance': 0, 'short_balance': 0})
         jsf_short_days = (m_info['short_balance'] / vol_ma25) if vol_ma25 > 0 else 0
@@ -1413,25 +1423,40 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score_reasons.append("⚠️ ナンピン地獄(調整局面での買残急増・シコり蓄積): -1")
                 factor_keys.append("ナンピン地獄")
 
-            has_short_squeeze_fuel = (diff_sell > (vol_ma25 * 0.03)) or (is_margin_tradable and jsf_ratio <= 0.7 and jsf_short_days >= 0.5) or is_multi_day_sell_increase
+            # 厳格化ショートスクイーズ判定（BUY1〜BUY3系限定・+1点に一本化）
+            is_squeeze_target_cat = category in ["BUY1", "BUY1_PRE", "BUY2", "BUY2_PRE", "BUY3", "BUY3_PRE"]
+            has_tse_squeeze_fuel = (
+                (tse_info is not None)
+                and (vol_ma25 > 0)
+                and (tse_ratio <= 3.0)
+                and (tse_sell_days >= 0.3)
+                and ((diff_sell > (vol_ma25 * 0.03)) or is_multi_day_sell_increase)
+            )
+            has_jsf_squeeze_fuel = (
+                is_margin_tradable
+                and (jsf_ratio <= 0.7)
+                and (jsf_short_days >= 0.5)
+                and ((tse_info is None) or (tse_ratio <= 3.0))
+            )
+            has_short_squeeze_fuel = has_tse_squeeze_fuel or has_jsf_squeeze_fuel
+            req_squeeze_vol_ratio = 1.3 if category in ["BUY3", "BUY3_PRE"] else 1.1
 
-            if is_near_ex_rights:
+            if is_squeeze_target_cat and is_near_ex_rights:
                 if has_short_squeeze_fuel:
                     score_reasons.append("⚠️ 権利落ち接近につきスクイーズ加点無効(クロス取引警戒)")
-            elif has_short_squeeze_fuel and is_yang_candle and is_price_up:
-                if tse_ratio <= 2.0:
-                    if category in ["BUY2", "BUY2_PRE", "BUY3", "BUY3_PRE"]:
-                        score += 2
-                        score_reasons.append(f"🔥 特級ショートスクイーズ(東証倍率{tse_ratio:.1f}倍＆売残急増・上昇中踏み上げ): +2")
-                        factor_keys.append("特級踏み上げ")
-                    else:
-                        score += 1
-                        score_reasons.append(f"🔥 ショートスクイーズ期待(東証倍率{tse_ratio:.1f}倍＆売残急増): +1")
-                        factor_keys.append("通常踏み上げ")
-                elif tse_ratio <= 4.0:
-                    score += 1
-                    score_reasons.append(f"🔥 ショートスクイーズ初動(東証倍率{tse_ratio:.1f}倍＆空売り燃料チャージ): +1")
-                    factor_keys.append("通常踏み上げ")
+            elif (
+                is_squeeze_target_cat
+                and has_short_squeeze_fuel
+                and is_yang_candle
+                and is_price_up
+                and (vol_ratio >= req_squeeze_vol_ratio)
+            ):
+                score += 1
+                factor_keys.append("通常踏み上げ")
+                if has_tse_squeeze_fuel:
+                    score_reasons.append(f"🔥 ショートスクイーズ(東証倍率{tse_ratio:.1f}倍・売残{tse_sell_days:.1f}日分＆出来高{vol_ratio:.1f}倍): +1")
+                else:
+                    score_reasons.append(f"🔥 ショートスクイーズ(日証金倍率{jsf_ratio:.2f}倍・貸株{jsf_short_days:.1f}日分＆出来高{vol_ratio:.1f}倍): +1")
 
             if tse_buy_days >= 3.0:
                 if is_volume_breakout:
