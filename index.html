@@ -803,7 +803,7 @@
 
       const posConfig = { ...DEFAULT_POS_CONFIG };
 
-      // 期待度加減点に連動する評価軸のみ表示（検証専用タグは除外）
+// 期待度加減点に連動する評価軸のみ表示（検証専用タグは除外）
       const FACTOR_BADGE_MAP = {
         "週足上昇同調": { icon: "📅", label: "週足上昇", tone: "plus" },
         "市場リーダーRS上位": { icon: "👑", label: "市場リーダー", tone: "plus" },
@@ -815,7 +815,7 @@
         "RSIダイバージェンス": { icon: "🛡️", label: "RSI強気乖離", tone: "plus" },
         "RSIダブルボトム": { icon: "🛡️", label: "RSI二番底", tone: "plus" },
         "RSIゾーン反発": { icon: "🔄", label: "RSI反発", tone: "plus" },
-        "陽線出来高急増": { icon: "📊", label: "陽線出来高増", tone: "plus" },
+        "陽線出来高急増": { icon: "📊", label: "陽線出来高増", tone: "dir_dep_inv" },
         "長期線加速": { icon: "📈", label: "長期線加速", tone: "plus" },
         "支持線極近": { icon: "📏", label: "支持線極近", tone: "plus" },
         "大陽線反発": { icon: "📈", label: "大陽線", tone: "plus" },
@@ -841,7 +841,11 @@
         "飛びすぎ警戒": { icon: "🚀", label: "飛びすぎ警戒", tone: "minus" },
         "反発実体極小": { icon: "🕯️", label: "実体極小", tone: "minus" },
         "反発実体小": { icon: "🕯️", label: "実体小", tone: "minus" },
-        "空売り買戻圧力": { icon: "⚠️", label: "踏上警戒", tone: "minus" }
+        "空売り買戻圧力": { icon: "⚠️", label: "踏上警戒", tone: "minus" },
+        "下髭超過": { icon: "🕯️", label: "下髭超過", tone: "minus" },
+        "RSI売られすぎ警戒": { icon: "⚠️", label: "RSI売られすぎ", tone: "minus" },
+        "突っ込みすぎ警戒": { icon: "📉", label: "突っ込みすぎ警戒", tone: "minus" },
+        "下落実体極小": { icon: "🕯️", label: "実体極小", tone: "minus" }
       };
 
       function renderFactorBadges(factorKeys, category) {
@@ -855,6 +859,7 @@
           if (!def) return;
           let tone = def.tone;
           if (tone === 'dir_dep') tone = isSell ? 'plus' : 'minus';
+          else if (tone === 'dir_dep_inv') tone = isSell ? 'minus' : 'plus';
 
           const cls = tone === 'plus'
             ? 'bg-emerald-950/70 text-emerald-300 border-emerald-500/30'
