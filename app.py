@@ -336,7 +336,7 @@ sell_target_factors = [
     ("週足下降同調", "週足下降同調(13週線下向き)", "BONUS", "+1"),
     ("頭上シコリ天井", "頭上シコリ天井(戻り壁)", "BONUS", "+1"),
     ("大陰線・上髭天井", "大陰線/上髭天井反落", "BONUS", "+1"),
-    ("市場劣後RS下位", "市場劣後株(RS下位25%)", "BONUS", "+1"),
+    ("市場劣後RS下位", "市場劣後株(RS60<=35＆RS20<=25)", "BONUS", "+1"),
     ("RSI天井反落", "RSI天井圏反落", "BONUS", "+1"),
     ("買長投げ連鎖", "買長＆シコり投げ連鎖", "BONUS", "+1"),
     ("陰線出来高急増", "陰線で出来高急増(1.5倍)", "BONUS", "+1"),
@@ -344,9 +344,19 @@ sell_target_factors = [
     ("Pre本発射", "Preからの本発射", "BONUS", "+1"),
     ("地合い逆行安", "地合い逆行安", "BONUS", "+1"),
     ("決算直前", "決算発表直前(4日以内)", "PENALTY", "-5"),
-    ("空売り買戻圧力", "下値空売り買戻圧力(踏み上げ警戒)", "PENALTY", "-1"),
+    ("空売り買戻圧力", "下値空売り買戻圧力(厳格版)", "PENALTY", "-1"),
     ("流動性極低", "流動性極低(売買代金2000万未満)", "PENALTY", "-1"),
     ("出来高枯渇", "出来高枯渇(中央値0.5倍以下)", "PENALTY", "-1"),
+    ("陽線出来高急増", "陽線で出来高急増(1.5倍・踏上警戒)", "PENALTY", "-1"),
+    ("下髭超過", "下髭超過(40%以上)", "PENALTY", "-1"),
+    ("RSI売られすぎ警戒", "RSI売られすぎ警戒", "PENALTY", "-1"),
+    ("突っ込みすぎ警戒", "短期突っ込みすぎ警戒(乖離-7%以下)", "PENALTY", "-1"),
+    ("下落実体極小", "下落実体極小(SELL5/8)", "PENALTY", "-1"),
+    ("下落実体小", "下落実体小(SELL7限定)", "ATTR", "±0"),
+    ("下値真空地帯", "下値真空地帯(下値出来高<25%)", "ATTR", "±0"),
+    ("長期線下降加速", "長期線下降加速(SELL5-7)", "ATTR", "±0"),
+    ("個人ナンピン増", "個人ナンピン増(調整時買残急増)", "ATTR", "±0"),
+    ("弱気ダイバージェンス", "弱気ダイバージェンス(RSI逆行)", "ATTR", "±0"),
 ] + common_attr_factors
 
 
@@ -880,6 +890,19 @@ def find_swing_lows(series, window=25):
     return low_indices
 
 
+def find_swing_highs(series, window=25):
+    n = len(series)
+    high_indices = []
+    start_idx = max(2, n - window)
+    end_idx = n - 2
+    for i in range(start_idx, end_idx):
+        val = series.iloc[i]
+        if (val > series.iloc[i-1] and val > series.iloc[i-2] and
+                val > series.iloc[i+1] and val > series.iloc[i+2]):
+            high_indices.append(i)
+    return high_indices
+
+
 def make_stars(score_val):
     s = max(1, min(10, int(score_val)))
     return "★" * min(5, s) + "☆" * max(0, 5 - min(5, s))
@@ -975,6 +998,10 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
     has_vap_wall = wall_vap_ratio >= 35.0
     is_vap_vacuum = above_vap_ratio < 25.0
 
+    below_vap_vol = float(df_vap[df_vap['Close'] < price_today * 0.99]['Volume'].sum())
+    below_vap_ratio = (below_vap_vol / total_vap_vol * 100) if total_vap_vol > 0 else 50.0
+    is_below_vap_vacuum = below_vap_ratio < 25.0
+
     is_yang_candle = price_today > open_today
     is_yin_candle = price_today < open_today
     is_price_up = price_today > price_yesterday
@@ -982,6 +1009,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
 
     rsi_series = df_temp['rsi']
     price_low_series = df_temp['Low']
+    price_high_series = df_temp['High']
     rsi_today = float(rsi_series.iloc[-1])
     rsi_yesterday = float(rsi_series.iloc[-2])
 
@@ -992,6 +1020,14 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
         recent_rsi_5d = rsi_series.iloc[-6:-1]
         if (recent_rsi_5d > 70).any() and (rsi_yesterday >= 70) and (rsi_today < 70) and (rsi_today < rsi_yesterday):
             is_rsi_sell_warning = True
+
+    is_rsi_buy_warning = False
+    if rsi_today <= 30:
+        is_rsi_buy_warning = True
+    else:
+        recent_rsi_5d_low = rsi_series.iloc[-6:-1]
+        if (recent_rsi_5d_low < 30).any() and (rsi_yesterday <= 30) and (rsi_today > 30) and (rsi_today > rsi_yesterday):
+            is_rsi_buy_warning = True
 
     is_rsi_buy_reversal = False
     recent_rsi_3d = rsi_series.iloc[-4:-1]
@@ -1018,6 +1054,16 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
             if rsi_series.iloc[d2] > rsi_series.iloc[d1]:
                 if (rsi_today <= 45) and (rsi_today > rsi_yesterday):
                     is_rsi_divergence = True
+
+    is_bearish_rsi_divergence = False
+    price_highs = find_swing_highs(price_high_series, 25)
+    if len(price_highs) >= 2:
+        h1 = price_highs[-2]
+        h2 = price_highs[-1]
+        if (5 <= (h2 - h1) <= 20) and (price_high_series.iloc[h2] > price_high_series.iloc[h1]):
+            if rsi_series.iloc[h2] < rsi_series.iloc[h1]:
+                if (rsi_today >= 55) and (rsi_today < rsi_yesterday):
+                    is_bearish_rsi_divergence = True
 
     df_recent_40d = df_temp.tail(40)
     max_price_40d = df_recent_40d['Close'].max()
@@ -1054,12 +1100,16 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
     ma_change_today = ma_change_series.iloc[-1]
     baseline_change_120d = ma_change_series.abs().tail(120).mean()
     is_slope_strong_relative = (ma_change_today > 0) and (ma_change_today > baseline_change_120d)
+    is_slope_falling_strong_relative = (ma_change_today < 0) and (abs(ma_change_today) > baseline_change_120d)
 
     candle_body_pct = ((price_today - open_today) / open_today) * 100 if open_today > 0 else 0.0
     max_body = max(price_today, open_today)
     upper_shadow = high_today - max_body
     total_range = high_today - low_today
     upper_shadow_pct = (upper_shadow / total_range) * 100 if total_range > 0 else 0.0
+    min_body = min(price_today, open_today)
+    lower_shadow = max(0.0, min_body - low_today)
+    lower_shadow_pct = (lower_shadow / total_range) * 100 if total_range > 0 else 0.0
 
     category = "NONE"
     category_name = "条件外"
@@ -1556,7 +1606,7 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                     score_reasons.append("🕯️ 反発実体極小: -1")
                     factor_keys.append("反発実体極小")
         else:
-            # 売り専用加点ロジック
+            # 売り専用加点・減点・観察ロジック
             if category in ["SELL6", "SELL6_PRE", "SELL7", "SELL7_PRE"] and is_weekly_down:
                 score += 1
                 score_reasons.append("📅 週足下降同調(13週線下向き): +1")
@@ -1573,9 +1623,9 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score_reasons.append("🕯️ 大陰線/上髭天井反落: +1")
                 factor_keys.append("大陰線・上髭天井")
 
-            if rs_20 <= 25.0:
+            if rs_60 <= 35.0 and rs_20 <= 25.0:
                 score += 1
-                score_reasons.append(f"📉 市場劣後株(RS20下位{rs_20:.0f}%): +1")
+                score_reasons.append(f"📉 市場劣後株(RS60:{rs_60:.0f}位/RS20:{rs_20:.0f}位): +1")
                 factor_keys.append("市場劣後RS下位")
 
             if is_rsi_sell_warning:
@@ -1583,12 +1633,27 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score_reasons.append("🔥 RSI天井圏反落: +1")
                 factor_keys.append("RSI天井反落")
 
+            if is_rsi_buy_warning:
+                score -= 1
+                score_reasons.append("⚠️ RSI売られすぎ警戒(自律反発注意): -1")
+                factor_keys.append("RSI売られすぎ警戒")
+
             if (jsf_ratio >= 5.0 or tse_buy_days >= 2.5) and is_yin_candle and is_price_down:
                 score += 1
                 score_reasons.append("📉 需給完全合致(買長＆シコり玉過多の投げ連鎖初動): +1")
                 factor_keys.append("買長投げ連鎖")
 
-            if jsf_short_days >= 0.8 or tse_ratio <= 1.5:
+            has_tse_cover_pressure = (
+                (tse_info is not None)
+                and (vol_ma25 > 0)
+                and (tse_sell_days >= 0.3)
+                and (tse_ratio <= 1.5)
+            )
+            has_jsf_cover_pressure = (
+                (jsf_short_days >= 0.8)
+                and ((tse_info is None) or (tse_ratio <= 3.0))
+            )
+            if has_jsf_cover_pressure or has_tse_cover_pressure:
                 score -= 1
                 score_reasons.append("⚠️ 下値に空売り買い戻し圧力(踏み上げ警戒): -1")
                 factor_keys.append("空売り買戻圧力")
@@ -1598,10 +1663,31 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score_reasons.append("🚀 パワー充填からの本発射: +1")
                 factor_keys.append("Pre本発射")
 
-            if is_yin_candle and vol_ratio >= 1.5:
-                score += 1
-                score_reasons.append("📊 陰線で出来高急増(売り圧力): +1")
-                factor_keys.append("陰線出来高急増")
+            if vol_ratio >= 1.5:
+                if is_yin_candle:
+                    score += 1
+                    score_reasons.append("📊 陰線で出来高急増(売り圧力): +1")
+                    factor_keys.append("陰線出来高急増")
+                elif is_yang_candle:
+                    score -= 1
+                    score_reasons.append("⚠️ 陽線で出来高急増(踏み上げ警戒): -1")
+                    factor_keys.append("陽線出来高急増")
+
+            if lower_shadow_pct >= 40.0:
+                score -= 1
+                score_reasons.append(f"🕯️ 下髭超過(下値支え警戒 {lower_shadow_pct:.0f}%): -1")
+                factor_keys.append("下髭超過")
+
+            if category in ["SELL5", "SELL6"] and short_diff_rate <= -7.0:
+                score -= 1
+                score_reasons.append(f"⚠️ 短期突っ込みすぎ警戒(短期線乖離{short_diff_rate:.1f}%): -1")
+                factor_keys.append("突っ込みすぎ警戒")
+
+            if category in ["SELL5", "SELL5_PRE", "SELL8"] and candle_body_pct > -0.5:
+                score -= 1
+                score_reasons.append(f"🕯️ 下落実体極小(実体{candle_body_pct:+.1f}%): -1")
+                factor_keys.append("下落実体極小")
+
             if val_ma25 < 20_000_000:
                 score -= 1
                 score_reasons.append(f"⚠️ 流動性極低(平均売買代金{val_ma25/10000:,.0f}万円): -1")
@@ -1614,6 +1700,18 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
                 score += 1
                 score_reasons.append("📏 抵抗線極近の絶好戻り売り: +1")
                 factor_keys.append("抵抗線極近")
+
+            # 観察用属性（ATTR ±0点：score・score_reasonsには非影響）
+            if category == "SELL7" and candle_body_pct > -1.0:
+                factor_keys.append("下落実体小")
+            if is_below_vap_vacuum:
+                factor_keys.append("下値真空地帯")
+            if category in ["SELL5", "SELL5_PRE", "SELL6", "SELL6_PRE", "SELL7", "SELL7_PRE"] and is_slope_falling_strong_relative:
+                factor_keys.append("長期線下降加速")
+            if (vol_ma25 > 0) and (diff_buy > (vol_ma25 * 0.05)) and (not is_yang_candle or is_price_down):
+                factor_keys.append("個人ナンピン増")
+            if is_bearish_rsi_divergence:
+                factor_keys.append("弱気ダイバージェンス")
 
     score = max(1, min(10, score))
 
@@ -1637,7 +1735,6 @@ def evaluate_logic(ticker, df_temp, short_window, long_window, market_type, is_m
         "score_reasons": score_reasons,
         "factor_keys": factor_keys
     }
-
 
 # 4. 全データの判定実行
 results_list = []
